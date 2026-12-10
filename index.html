@@ -790,6 +790,14 @@ body.rwopen{overflow:hidden}
 #rwHome small{display:block;font-size:13px;font-weight:600;opacity:.9}
 #rwHome span.rwt{flex:1;font-size:clamp(17px,3.2vw,26px);line-height:1.2}
 
+
+/* v105 barra por bloques (Temporizador) */
+#runScr #rsBar.blk,#runScr.rt #rsBar.blk{display:flex;gap:clamp(5px,1.1vw,12px);width:100%;max-width:min(900px,100%);height:auto!important;background:none!important;border-radius:0;margin:clamp(8px,2vh,18px) 0}
+#rsBar.blk s{position:relative;display:block;flex:1 1 0;min-width:0;height:clamp(52px,9vh,112px);box-sizing:border-box;border:clamp(3px,.5vw,5px) solid currentColor;border-radius:14px;overflow:hidden;text-decoration:none}
+#rsBar.blk s i{position:absolute;left:0;top:0;bottom:0;border-radius:0;background:currentColor;width:0}
+#rsBar.blk s em{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;font-size:clamp(22px,min(7vw,5.2vh),58px);background:linear-gradient(90deg,var(--cb,#FFD60A) var(--p,0%),var(--fc,#000) var(--p,0%));-webkit-background-clip:text;background-clip:text;color:transparent}
+#runScr.rt #rsBar.blk s{height:clamp(46px,7.4vh,88px)}
+#runScr.rt #rsBar.blk s em{font-size:clamp(20px,min(6vw,4.4vh),48px)}
 </style>
 </head>
 <body>
@@ -968,7 +976,7 @@ body.rwopen{overflow:hidden}
     <textarea id="evTxt" readonly rows="9" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;padding:8px"></textarea>
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 14px"><button type="button" id="evCopy" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Copiar</button><button type="button" id="evClr" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Borrar</button><small id="evMsg" class="xnote"></small></div>
   </details>
-  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 104</small>
+  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 105</small>
   </div></div>
 
   <div class="panel" id="histPanel" role="dialog" aria-label="Registro" hidden><div class="pin"><div class="phead"><h2>Registro</h2><div class="phb"><button type="button" class="hic" id="histClose" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button></div></div>
@@ -2663,14 +2671,30 @@ $('frzStart').onclick=rtBegin;
 $('frzBack').onclick=function(){cfShow(CF.first==='f'?'menu':'c')};
 $('rmBack').onclick=function(){cfShow(CF.first==='c'?'menu':'f')};
 function rGoIcon(t){$('rsGo').innerHTML=GOI[t];$('rsGo').setAttribute('aria-label',GOL[t])}
+/* v105: barra de la carrera -> cuadros por bloque (solo Temporizador); el Cronómetro conserva la barra fina */
+function rBarBuild(){
+  var b=$('rsBar');
+  if(R.mode!=='t'){b.className='';b.innerHTML='<i></i>';return}
+  var goal=R.goal,gm=goal/60,us=[5,10,15,20,30,60],u=5,i,k,h='';
+  for(i=0;i<us.length;i++){u=us[i];if(Math.ceil(gm/u)<=8)break}
+  var n=Math.ceil(gm/u);
+  for(k=0;k<n;k++){var d=Math.min(u*60,goal-k*u*60),lab=Math.min(gm,(k+1)*u);h+='<s data-d="'+d+'" style="flex:'+Math.max(.45,d/(u*60))+' 1 0"><i></i><em>'+(Math.round(lab*10)/10)+'</em></s>'}
+  b.className='blk';b.innerHTML=h;
+}
+function rBarFill(e,full){
+  var b=$('rsBar');
+  if(b.classList.contains('blk')){
+    var c=b.children,st=0,i;
+    for(i=0;i<c.length;i++){var d=+c[i].getAttribute('data-d'),p=full?100:Math.max(0,Math.min(100,(e-st)/d*100));c[i].firstChild.style.width=p+'%';c[i].lastChild.style.setProperty('--p',p+'%');st+=d}
+    try{var cs=getComputedStyle($('rsCard'));b.style.setProperty('--cb',cs.backgroundColor);b.style.setProperty('--fc',cs.color)}catch(x){}
+  }else b.firstChild.style.width=full?'100%':(R.mode==='t'?Math.min(100,e/R.goal*100):(e%300)/300*100)+'%';
+}
 function rBuild(){
   $('runScr').classList.remove('done');
   var t=R.mode==='t';
   $('rsMode').textContent=t?'Temporizador':'Cronómetro';
   $('rsGoal').textContent=t?Math.round(R.goal/60)+' min':'';
-  var h='<i></i>';
-  if(t){var nm=Math.ceil(R.goal/300)-1,step=Math.max(1,Math.ceil(nm/12));for(var k=1;k*300<R.goal;k++){var l=k*300/R.goal*100;h+='<b style="left:'+l+'%"></b>'+(k%step===0?'<u style="left:'+l+'%">'+(k*5)+'</u>':'')}}
-  $('rsBar').innerHTML=h;
+  rBarBuild();
   $('rsDur').hidden=!t;$('rsDur').textContent=t?'Duración total '+fmtDur(R.goal):'';
   $('rsRt').hidden=!RT.on;$('runScr').classList.toggle('rt',!!RT.on);
   $('rsPz').innerHTML='';
@@ -2711,7 +2735,7 @@ function rPaint(){
   var blk=Math.floor(e/300);
   $('rsPhase').textContent=t?'Faltan':'Llevas';
   $('rsSub').textContent=t?'Llevas '+fmtDur(e)+' · Bloque '+(blk+1)+' de '+Math.ceil(g/300):'Bloque '+(blk+1)+' · aviso cada 5 min';
-  $('rsBar').firstChild.style.width=(t?Math.min(100,e/g*100):(e%300)/300*100)+'%';
+  rBarFill(e,false);
   $('rcNow').textContent=hm2(Date.now());
   $('rcStart').textContent=hm2(R.start);
   if(R.run){$('rcEnd').textContent=t?hm2(Date.now()+Math.max(0,g-e)*1000):'--:--'}
@@ -2773,9 +2797,7 @@ function rxApply(d){
   if(el<ng/2)delete S.half;
   $('rsGoal').textContent=Math.round(R.goal/60)+' min';
   $('rsDur').textContent='Duración total '+fmtDur(R.goal);
-  var h='<i></i>',nm=Math.ceil(R.goal/300)-1,step=Math.max(1,Math.ceil(nm/12));
-  for(var k=1;k*300<R.goal;k++){var l=k*300/R.goal*100;h+='<b style="left:'+l+'%"></b>'+(k%step===0?'<u style="left:'+l+'%">'+(k*5)+'</u>':'')}
-  $('rsBar').innerHTML=h;
+  rBarBuild();
   $('rcEnd').textContent=hm2(Date.now()+Math.max(0,R.goal-el)*1000);
   rPaint();
   try{play(SND.quick)}catch(e){}
@@ -2827,7 +2849,7 @@ function rPrepShow(){
   $('rsPhase').textContent='Prepárate';
   if(rPrep>=8)rVoz('pr','Prepárate. Va a comenzar la carrera');
   $('rsSub').textContent='La carrera parte sola';
-  $('rsBar').firstChild.style.width='0%';
+  rBarFill(0,false);
   $('rcStart').textContent=hm2(R.pend);
   $('rcEnd').textContent=R.mode==='t'?hm2(R.pend+R.goal*1000):'--:--';
   rPrepTick();rFit();rxPlace();
@@ -2887,7 +2909,7 @@ function rFinish(done){
   $('rsPhase').textContent='Carrera terminada';
   var big=fmtDur(sec);var B=$('rsBig');B.textContent=big;B.classList.toggle('l',big.length>5);
   $('rsSub').textContent='Tiempo total';
-  $('rsBar').firstChild.style.width='100%';
+  rBarFill(0,true);
   $('rcEL').textContent='Término';$('rcEnd').textContent=hm2(Date.now());
   try{if(voiceActive()){if(RT.on)audioBusyUntil=Date.now()+clipDur(['done'])*1000+250;say(['done'],'Carrera terminada. Buen trabajo',null)}else play(SND.seriesEnd)}catch(x){}
   if(rVibOn&&navigator.vibrate)try{navigator.vibrate([300,150,300])}catch(x){}
@@ -3171,7 +3193,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 <script>
 (function(){
-  var APP_VERSION='v104';
+  var APP_VERSION='v105';
   var sp=document.getElementById('splash');
   if(!sp)return;
   document.getElementById('spVer').textContent=APP_VERSION;
