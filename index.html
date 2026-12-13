@@ -798,6 +798,19 @@ body.rwopen{overflow:hidden}
 #rsBar.blk s em{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;font-size:clamp(22px,min(7vw,5.2vh),58px);background:linear-gradient(90deg,var(--cb,#FFD60A) var(--p,0%),var(--fc,#000) var(--p,0%));-webkit-background-clip:text;background-clip:text;color:transparent}
 #runScr.rt #rsBar.blk s{height:clamp(46px,7.4vh,88px)}
 #runScr.rt #rsBar.blk s em{font-size:clamp(20px,min(6vw,4.4vh),48px)}
+
+/* v107 racha semanal por tipo + filtro */
+.hst-w span.f{background:#39ff14}.hst-w span.c{background:#FFD60A}.hst-w span.b2{background:linear-gradient(90deg,#39ff14 50%,#FFD60A 50%)}
+.hst-w span.dim{background:var(--line);opacity:.55}
+.hst-k{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.hst-k button{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 10px;min-height:32px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hst-k svg{width:16px;height:16px;flex:none}
+.hst-k b{font-size:15px;color:var(--fg)}
+.hst-k .kf svg{color:#39ff14}.hst-k .kc svg{color:#FFD60A}
+.hst-k .kf.on{border-color:#39ff14;background:rgba(57,255,20,.14)}
+.hst-k .kc.on{border-color:#FFD60A;background:rgba(255,214,10,.16)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .hst-k .kf svg,:root:not([data-theme="dark"]) .hst-w span.f{color:#1B8A00}:root:not([data-theme="dark"]) .hst-k .kc svg{color:#8A6D00}}
+:root[data-theme="light"] .hst-k .kf svg{color:#1B8A00}:root[data-theme="light"] .hst-k .kc svg{color:#8A6D00}
 </style>
 </head>
 <body>
@@ -976,7 +989,7 @@ body.rwopen{overflow:hidden}
     <textarea id="evTxt" readonly rows="9" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;padding:8px"></textarea>
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 14px"><button type="button" id="evCopy" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Copiar</button><button type="button" id="evClr" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Borrar</button><small id="evMsg" class="xnote"></small></div>
   </details>
-  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 106</small>
+  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 107</small>
   </div></div>
 
   <div class="panel" id="histPanel" role="dialog" aria-label="Registro" hidden><div class="pin"><div class="phead"><h2>Registro</h2><div class="phb"><button type="button" class="hic" id="histClose" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button></div></div>
@@ -1922,16 +1935,24 @@ function streakCalc(){
   if(st!==null){var q=st;while(set[q]){cur++;q--}}
   return{G:G,set:set,today:today,cur:cur,best:best,st:st};
 }
+var wkF={f:0,c:0};
 function weekCalc(C){
   var dow=(new Date(C.today*864e5).getUTCDay()+6)%7,ws=C.today-dow,wk=0,offn=0,bars='';
-  for(var i=0;i<7;i++){var on=!!C.set[ws+i],of=!on&&isOff(ws+i);if(on)wk++;if(of)offn++;bars+='<span class="'+(on?'on':of?'off':'')+'"></span>'}
-  return{ws:ws,wk:wk,den:7-offn,bars:bars};
+  var nf=0,nc=0,fa=wkF.f||wkF.c;
+  for(var i=0;i<7;i++){var on=!!C.set[ws+i],of=!on&&isOff(ws+i);if(on)wk++;if(of)offn++;
+    var g=C.G[ws+i]||[],hf=g.some(function(e){return e.t!=='c'}),hc=g.some(function(e){return e.t==='c'});if(hf)nf++;if(hc)nc++;
+    var cl=on?'on':of?'off':'';
+    if(on){var mf=hf&&(!fa||wkF.f),mc=hc&&(!fa||wkF.c);cl+=(mf&&mc?' b2':mc?' c':mf?' f':' dim')}
+    bars+='<span class="'+cl+'"></span>'}
+  return{ws:ws,wk:wk,den:7-offn,bars:bars,nf:nf,nc:nc};
 }
 function streakHTML(){
   var C=streakCalc(),W=weekCalc(C);
   return '<div class="hst"><div class="hst-t">Racha</div><div class="hst-g">'
     +'<div class="hst-c" data-sm="streak" role="button" tabindex="0" aria-label="Ver resumen de la racha"><b>'+C.cur+'</b> <small>'+(C.cur===1?'día seguido':'días seguidos')+'</small><em>Mejor racha: '+C.best+(C.best===1?' día':' días')+'</em></div>'
-    +'<div class="hst-c" data-sm="week" role="button" tabindex="0" aria-label="Ver resumen de la semana">'+(W.den===0?'<small>Semana en turno</small>':'<b>'+W.wk+'</b> <small>de '+W.den+' días</small>')+'<em>Esta semana</em><div class="hst-w">'+W.bars+'</div></div></div></div>';
+    +'<div class="hst-c" data-sm="week" role="button" tabindex="0" aria-label="Ver resumen de la semana">'+(W.den===0?'<small>Semana en turno</small>':'<b>'+W.wk+'</b> <small>de '+W.den+' días</small>')+'<em>Esta semana</em><div class="hst-w">'+W.bars+'</div>'+(W.wk?'<div class="hst-k">'
+    +'<button type="button" class="kf'+(wkF.f?' on':'')+'" data-wf="f" aria-pressed="'+(wkF.f?'true':'false')+'" aria-label="Filtrar días de fuerza"><svg viewBox="1.6 1.6 20.8 20.8" aria-hidden="true"><circle cx="12" cy="15" r="7" fill="currentColor"/><path d="M7.4 9.6C6 5.2 8.2 2.8 12 2.8s6 2.4 4.6 6.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><b>'+W.nf+'</b> fuerza</button>'
+    +'<button type="button" class="kc'+(wkF.c?' on':'')+'" data-wf="c" aria-pressed="'+(wkF.c?'true':'false')+'" aria-label="Filtrar días de cardio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9.5" y="1.5" width="5" height="2.6" rx="1" fill="currentColor"/><circle cx="12" cy="13.6" r="8.6" fill="currentColor"/><path d="M12 8.6v5.4l3.3 2" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>'+W.nc+'</b> cardio</button></div>':'')+'</div></div></div>';
 }
 function sumTotals(list){
   var f=0,c=0,nf=0,nc=0;list.forEach(function(e){if(e.t==='c'){c+=e.dur;nc++}else{f+=e.dur;nf++}});
@@ -2290,8 +2311,9 @@ function goalCheck(){
 }
 (function(){var tries=0,iv=setInterval(function(){tries++;if(!document.getElementById('splash')){clearInterval(iv);setTimeout(function(){try{goalCheck()}catch(e){}},400)}else if(tries>60)clearInterval(iv)},300)})();
 $('sumClose').onclick=function(){$('sumPanel').hidden=true};
-$('hstats').addEventListener('keydown',function(e){var c=e.target.closest&&e.target.closest('[data-sm]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sumOpen(c.getAttribute('data-sm'))}});
+$('hstats').addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('[data-wf]'))return;var c=e.target.closest&&e.target.closest('[data-sm]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sumOpen(c.getAttribute('data-sm'))}});
 $('hstats').addEventListener('click',function(e){
+  var wf=e.target.closest('[data-wf]');if(wf){var q=wf.getAttribute('data-wf');wkF[q]=wkF[q]?0:1;$('hstats').innerHTML=streakHTML()+chartHTML();return}
   var sm=e.target.closest('[data-sm]');if(sm){sumOpen(sm.getAttribute('data-sm'));return}
   var b=e.target.closest('[data-cf]');if(!b)return;
   var v=b.getAttribute('data-cf');chartFlt=chartFlt===v?'':v;
@@ -3203,7 +3225,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 <script>
 (function(){
-  var APP_VERSION='v106';
+  var APP_VERSION='v107';
   var sp=document.getElementById('splash');
   if(!sp)return;
   document.getElementById('spVer').textContent=APP_VERSION;
