@@ -976,7 +976,7 @@ body.rwopen{overflow:hidden}
     <textarea id="evTxt" readonly rows="9" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;padding:8px"></textarea>
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 14px"><button type="button" id="evCopy" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Copiar</button><button type="button" id="evClr" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Borrar</button><small id="evMsg" class="xnote"></small></div>
   </details>
-  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 105</small>
+  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 106</small>
   </div></div>
 
   <div class="panel" id="histPanel" role="dialog" aria-label="Registro" hidden><div class="pin"><div class="phead"><h2>Registro</h2><div class="phb"><button type="button" class="hic" id="histClose" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button></div></div>
@@ -2379,8 +2379,9 @@ $('openCfg').onclick=function(){openP('cfgPanel')};
 $('openHist').onclick=function(){fltY={};fltM={};try{renderHist()}catch(e){}openP('histPanel')};
 $('cfgClose').onclick=function(){closeP('cfgPanel')};
 $('histClose').onclick=function(){closeP('histPanel')};
-var impPend=null,impPendT=[],EXP_TAG='ENTRENO1:';
-function impReset(){impPend=null;impPendT=[];$('impBox').hidden=true;$('impTxt').value='';$('impInfo').textContent='';$('impYes').hidden=true}
+var impPend=null,impPendT=[],impPendM=[],EXP_TAG='ENTRENO1:';
+function metasLine(){var m=lsObj('goalMS'),y=lsObj('goalY');if(!Object.keys(m).length&&!Object.keys(y).length)return '';return 'METAS1:'+JSON.stringify({m:m,y:y})+'\n'}
+function impReset(){impPend=null;impPendT=[];impPendM=[];$('impBox').hidden=true;$('impTxt').value='';$('impInfo').textContent='';$('impYes').hidden=true}
 function buildExport(){
   var MN2=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
   var srt=hist.slice().sort(function(a,b){return (b.ts>a.ts)-(b.ts<a.ts)}),grp={},ord=[],yrs={},yord=[];
@@ -2412,7 +2413,7 @@ function buildExport(){
     out.push('');
   });
   var readable=out.join('\n').replace(/\[/g,'(').replace(/\]/g,')').trim();
-  return readable+'\n\n----------------------------------------\nRESPALDO (no borres estas líneas: es lo que lee "Importar")\n'+(TC.list.length?'TURNOS1:'+JSON.stringify(TC.list.map(function(t){return{from:t.from,to:t.to,gym:t.gym}}))+'\n':'')+EXP_TAG+JSON.stringify(hist);
+  return readable+'\n\n----------------------------------------\nRESPALDO (no borres estas líneas: es lo que lee "Importar")\n'+(TC.list.length?'TURNOS1:'+JSON.stringify(TC.list.map(function(t){return{from:t.from,to:t.to,gym:t.gym}}))+'\n':'')+metasLine()+EXP_TAG+JSON.stringify(hist);
 }
 $('hexp').onclick=function(){
   if(!hist.length){$('msg').textContent='No hay nada que exportar.';return}
@@ -2443,13 +2444,20 @@ $('impChk').onclick=function(){
     good.push(c);if(!have[c.id]){have[c.id]=1;fresh++}
   });
   if(!good.length){info.textContent='No encontré entrenamientos válidos en ese texto.';return}
-  impPend=good;impPendT=[];
+  impPend=good;impPendT=[];impPendM=[];
   var ti=t.indexOf('TURNOS1:');
   if(ti>=0){try{var tl=t.indexOf('\n',ti),ts=t.slice(t.indexOf('[',ti),tl<0?undefined:tl),ta=JSON.parse(ts);
     var occ=TC.list.slice();
     ta.forEach(function(x){var a=dnStr(x&&x.from),b=dnStr(x&&x.to);if(a===null||b===null||b<a)return;var clash=false;occ.forEach(function(o){if(a<=o.b&&b>=o.a)clash=true});if(clash)return;var n={id:Date.now()+impPendT.length,from:x.from,to:x.to,gym:!!x.gym,a:a,b:b};impPendT.push(n);occ.push(n)})}catch(e){impPendT=[]}}
+  var mi=t.indexOf('METAS1:');
+  if(mi>=0){try{var ml=t.indexOf('\n',mi),mo=JSON.parse(t.slice(mi+7,ml<0?undefined:ml)),G1=lsObj('goalMS'),G2=lsObj('goalY');
+    var okG=function(o){return o&&typeof o==='object'&&isFinite(o.f)&&isFinite(o.c)&&o.f>=0&&o.c>=0&&o.f+o.c>0&&o.f<=1000&&o.c<=1000};
+    Object.keys(mo.m||{}).forEach(function(k){if(/^\d{4}-(\d|1[01])$/.test(k)&&okG(mo.m[k])&&!okG(G1[k]))impPendM.push(['goalMS',k,{f:+mo.m[k].f,c:+mo.m[k].c}])});
+    Object.keys(mo.y||{}).forEach(function(k){if(/^\d{4}$/.test(k)&&okG(mo.y[k])&&!okG(G2[k]))impPendM.push(['goalY',k,{f:+mo.y[k].f,c:+mo.y[k].c}])});
+  }catch(e){}}
   info.textContent='Encontré '+good.length+(good.length===1?' entrenamiento':' entrenamientos')+(bad?' ('+bad+' dañados se ignoran)':'')+': '+fresh+(fresh===1?' nuevo':' nuevos')+', '+(good.length-fresh)+' que ya tienes.'+(impPendT.length?' Turnos nuevos: '+impPendT.length+'.':'')+((fresh||impPendT.length)?'':' No hay nada que agregar.');
-  $('impYes').hidden=!(fresh||impPendT.length);
+  if(impPendM.length)info.textContent+=' Metas nuevas: '+impPendM.length+'.';
+  $('impYes').hidden=!(fresh||impPendT.length||impPendM.length);
 };
 $('impYes').onclick=function(){
   if(!impPend)return;
@@ -2457,10 +2465,12 @@ $('impYes').onclick=function(){
   var add=0,addT=0;
   impPend.forEach(function(c){if(!have[c.id]){have[c.id]=1;hist.push(c);add++}});
   if(impPendT.length){var L=TC.list.slice();impPendT.forEach(function(n){var clash=false;L.forEach(function(o){if(n.a<=o.b&&n.b>=o.a)clash=true});if(!clash){L.push(n);addT++}});if(addT)tuSave(L)}
+  var addM=0;
+  impPendM.forEach(function(g){var o=lsObj(g[0]),c=o[g[1]];if(!(c&&c.f>=0&&c.c>=0&&c.f+c.c>0)){o[g[1]]=g[2];lsSet(g[0],o);addM++}});
   hist.sort(function(a,b){return b.id-a.id});
   if(hist.length>1000)hist=hist.slice(0,1000);
   lsSet(KEY_H,hist);renderHist();impReset();
-  $('msg').textContent='Se agregaron '+add+(add===1?' entrenamiento':' entrenamientos')+(addT?' y '+addT+(addT===1?' turno.':' turnos.'):'.');
+  $('msg').textContent='Se agregaron '+add+(add===1?' entrenamiento':' entrenamientos')+(addT?' y '+addT+(addT===1?' turno.':' turnos.'):'.')+(addM?' Además '+addM+(addM===1?' meta nueva.':' metas nuevas.'):'');
 };
 /* ===== Pausa visible (pesas) ===== */
 var pzStart=0,pzT=0,pzLast=-1;
@@ -3193,7 +3203,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 <script>
 (function(){
-  var APP_VERSION='v105';
+  var APP_VERSION='v106';
   var sp=document.getElementById('splash');
   if(!sp)return;
   document.getElementById('spVer').textContent=APP_VERSION;
