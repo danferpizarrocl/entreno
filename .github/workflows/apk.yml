@@ -1,0 +1,82 @@
+name: Armar APK (celular)
+
+# Se ejecuta a mano: pestaña Actions > "Armar APK (celular)" > Run workflow.
+# No modifica la app web: toma index.html tal cual y le agrega, solo dentro del APK,
+# un pequeño script que mantiene la app viva con la pantalla apagada.
+on:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Preparar proyecto Capacitor
+        run: |
+          mkdir -p apk/www
+          cd apk
+          cp ../index.html ../sw.js ../manifest.webmanifest ../icon-192.png ../icon-512.png ../icon-maskable-512.png ../apple-touch-icon.png www/
+          cat > package.json <<'JSON'
+          {"name":"kettlebell-training-apk","version":"1.0.0","private":true}
+          JSON
+          npm install @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8 @anuradev/capacitor-background-mode@8.2.1
+          cat > capacitor.config.json <<'JSON'
+          {"appId":"cl.danferpizarro.entreno","appName":"Kettlebell Training","webDir":"www"}
+          JSON
+
+      - name: Agregar modo segundo plano (solo dentro del APK)
+        run: |
+          cd apk
+          cat > www/bg-apk.js <<'JS'
+          (function(){
+            function go(){
+              try{
+                var P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.BackgroundMode;
+                if(!P)return;
+                var on=function(){
+                  P.enable({title:'Kettlebell Training',text:'Entrenamiento activo',hidden:false}).catch(function(e){console.warn('BackgroundMode',e)});
+                };
+                if(P.requestNotificationsPermission){
+                  P.requestNotificationsPermission().then(on,on);
+                }else{on()}
+              }catch(e){console.warn('BackgroundMode',e)}
+            }
+            if(document.readyState==='complete')setTimeout(go,800);
+            else window.addEventListener('load',function(){setTimeout(go,800)});
+          })();
+          JS
+          python3 - <<'PY'
+          p='www/index.html'
+          s=open(p,encoding='utf-8').read()
+          assert '</body>' in s
+          s=s.replace('</body>','<script src="bg-apk.js"></script>\n</body>',1)
+          open(p,'w',encoding='utf-8').write(s)
+          PY
+
+      - name: Crear proyecto Android y compilar
+        run: |
+          cd apk
+          npx cap add android
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Guardar APK
+        run: cp apk/android/app/build/outputs/apk/debug/app-debug.apk Kettlebell-Training.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kettlebell-Training-APK
+          path: Kettlebell-Training.apk
+          retention-days: 30
