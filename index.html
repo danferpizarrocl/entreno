@@ -136,6 +136,9 @@ html.run #disp{flex:0 1 auto}
 #impBox{background:var(--surface);border:1px solid var(--accent);border-radius:14px;padding:14px}
 #impBox p{margin:0 0 4px;font-weight:500;font-size:16px}
 #impBox small{display:block;color:var(--muted);margin-bottom:10px}
+#impOpts{margin:0 0 10px}
+#impOpts label{display:flex;align-items:center;gap:10px;font-size:14px;margin:6px 0}
+#impOpts input{width:20px;height:20px;flex:none}
 #impTxt{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px;font-size:13px;margin-bottom:8px}
 #impInfo{font-size:14px;min-height:18px;margin-bottom:10px}
 #impYes{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
@@ -1032,7 +1035,7 @@ body.rwopen{overflow:hidden}
     <textarea id="evTxt" readonly rows="9" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;padding:8px"></textarea>
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 14px"><button type="button" id="evCopy" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Copiar</button><button type="button" id="evClr" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Borrar</button><small id="evMsg" class="xnote"></small></div>
   </details>
-  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 112</small>
+  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 113</small>
   </div></div>
 
   <div class="panel" id="histPanel" role="dialog" aria-label="Registro" hidden><div class="pin"><div class="phead"><h2>Registro</h2><div class="phb"><button type="button" class="hic" id="histClose" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button></div></div>
@@ -1061,7 +1064,8 @@ body.rwopen{overflow:hidden}
     </div>
     <div id="impBox" hidden>
       <p>Importar entrenamientos</p>
-      <small>Pega aquí el texto que copiaste con "Exportar" (sirve completo, con el resumen incluido). Se suman solo los nuevos. Si un turno importado choca con uno tuyo, te pregunto si lo reemplazas; si no eliges, no se borra nada.</small>
+      <small>Pega aquí el texto que copiaste con "Exportar" (sirve completo, con el resumen incluido). Se suman solo los nuevos. Si un turno importado choca con uno tuyo, te pregunto si lo reemplazas; si no eliges, no se borra nada. Si el texto trae tus ajustes, puedes cargarlos también.</small>
+      <div id="impOpts" hidden><label id="impRegL"><input type="checkbox" id="impReg" checked> Cargar los entrenamientos</label><label id="impCfgL"><input type="checkbox" id="impCfgK" checked> Cargar mis ajustes (reemplaza los de este aparato)</label></div>
       <textarea id="impTxt" aria-label="Texto a importar" placeholder="Pega aquí el texto exportado"></textarea>
       <div id="impInfo" role="status"></div>
       <div id="impClash"></div>
@@ -2568,9 +2572,10 @@ $('openCfg').onclick=function(){openP('cfgPanel')};
 $('openHist').onclick=function(){fltY={};fltM={};try{renderHist()}catch(e){}openP('histPanel')};
 $('cfgClose').onclick=function(){closeP('cfgPanel')};
 $('histClose').onclick=function(){closeP('histPanel')};
-var impPend=null,impPendT=[],impPendM=[],impClash=[],EXP_TAG='ENTRENO1:';
+var impPend=null,impPendT=[],impPendM=[],impClash=[],impCfg=null,EXP_TAG='ENTRENO1:';
+function cfgLine(){var c=lsGet(KEY_C),x=lsGet(KEY_XR);if(!c||typeof c!=='object')return '';var o={c:c};if(x&&typeof x==='object')o.x=x;return 'CONFIG1:'+JSON.stringify(o)+'\n'}
 function metasLine(){var m=lsObj('goalMS'),y=lsObj('goalY');if(!Object.keys(m).length&&!Object.keys(y).length)return '';return 'METAS1:'+JSON.stringify({m:m,y:y})+'\n'}
-function impReset(){impPend=null;impPendT=[];impPendM=[];impClash=[];$('impClash').innerHTML='';$('impBox').hidden=true;$('impTxt').value='';$('impInfo').textContent='';$('impYes').hidden=true}
+function impReset(){impCfg=null;$('impOpts').hidden=true;impPend=null;impPendT=[];impPendM=[];impClash=[];$('impClash').innerHTML='';$('impBox').hidden=true;$('impTxt').value='';$('impInfo').textContent='';$('impYes').hidden=true}
 function buildExport(){
   var MN2=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
   var srt=hist.slice().sort(function(a,b){return (b.ts>a.ts)-(b.ts<a.ts)}),grp={},ord=[],yrs={},yord=[];
@@ -2602,7 +2607,7 @@ function buildExport(){
     out.push('');
   });
   var readable=out.join('\n').replace(/\[/g,'(').replace(/\]/g,')').trim();
-  return readable+'\n\n----------------------------------------\nRESPALDO (no borres estas líneas: es lo que lee "Importar")\n'+(TC.list.length?'TURNOS1:'+JSON.stringify(TC.list.map(function(t){var r={from:t.from,to:t.to,gym:t.gym};if(t.car)r.car=true;if(t.rg)r.rg=t.rg;return r}))+'\n':'')+metasLine()+EXP_TAG+JSON.stringify(hist);
+  return readable+'\n\n----------------------------------------\nRESPALDO (no borres estas líneas: es lo que lee "Importar")\n'+(TC.list.length?'TURNOS1:'+JSON.stringify(TC.list.map(function(t){var r={from:t.from,to:t.to,gym:t.gym};if(t.car)r.car=true;if(t.rg)r.rg=t.rg;return r}))+'\n':'')+metasLine()+cfgLine()+EXP_TAG+JSON.stringify(hist);
 }
 $('hexp').onclick=function(){
   if(!hist.length){$('msg').textContent='No hay nada que exportar.';return}
@@ -2636,6 +2641,11 @@ $('impChk').onclick=function(){
   });
   if(!good.length){info.textContent='No encontré entrenamientos válidos en ese texto.';return}
   impPend=good;impPendT=[];impPendM=[];impClash=[];$('impClash').innerHTML='';
+  impCfg=null;
+  var ci=t.indexOf('CONFIG1:');
+  if(ci>=0){try{var cl=t.indexOf('\n',ci),co=JSON.parse(t.slice(ci+8,cl<0?undefined:cl));
+    if(co&&co.c&&typeof co.c==='object'&&!Array.isArray(co.c)){impCfg={c:co.c,x:(co.x&&isFinite(co.x.s)&&co.x.s>=10&&co.x.s<=1800)?{s:Math.round(co.x.s)}:null}}}catch(e){impCfg=null}}
+  $('impCfgL').hidden=!impCfg;$('impReg').checked=true;$('impCfgK').checked=true;$('impOpts').hidden=!impCfg;
   var ti=t.indexOf('TURNOS1:');
   if(ti>=0){try{var tl=t.indexOf('\n',ti),ts=t.slice(t.indexOf('[',ti),tl<0?undefined:tl),ta=JSON.parse(ts);
     var occ=TC.list.slice();
@@ -2658,13 +2668,15 @@ $('impChk').onclick=function(){
   info.textContent='Encontré '+good.length+(good.length===1?' entrenamiento':' entrenamientos')+(bad?' ('+bad+' dañados se ignoran)':'')+': '+fresh+(fresh===1?' nuevo':' nuevos')+', '+(good.length-fresh)+' que ya tienes.'+(impPendT.length?' Turnos nuevos: '+impPendT.length+'.':'')+((fresh||impPendT.length)?'':' No hay nada que agregar.');
   if(impPendM.length)info.textContent+=' Metas nuevas: '+impPendM.length+'.';
   if(impClash.length)info.textContent+=' Turnos que chocan con los tuyos: '+impClash.length+' (elige qué hacer con cada uno).';
-  $('impYes').hidden=!(fresh||impPendT.length||impPendM.length||impClash.length);
+  if(impCfg)info.textContent+=' Incluye tus ajustes.';
+  $('impYes').hidden=!(fresh||impPendT.length||impPendM.length||impClash.length||impCfg);
 };
 $('impYes').onclick=function(){
   if(!impPend)return;
   var have={};hist.forEach(function(x){have[x.id]=1});
   var add=0,addT=0;
-  impPend.forEach(function(c){if(!have[c.id]){have[c.id]=1;hist.push(c);add++}});
+  var useReg=$('impReg').checked||!impCfg,useCfg=!!impCfg&&$('impCfgK').checked,cfgNow=impCfg;
+  if(useReg)impPend.forEach(function(c){if(!have[c.id]){have[c.id]=1;hist.push(c);add++}});
   if(impPendT.length){var L=TC.list.slice();impPendT.forEach(function(n){var clash=false;L.forEach(function(o){if(n.a<=o.b&&n.b>=o.a)clash=true});if(!clash){L.push(n);addT++}});if(addT)tuSave(L)}
   var repT=0;
   impClash.forEach(function(c){if(!c.rep)return;var ids={};c.ex.forEach(function(o){ids[String(o.id)]=1});
@@ -2676,6 +2688,7 @@ $('impYes').onclick=function(){
   if(hist.length>1000)hist=hist.slice(0,1000);
   lsSet(KEY_H,hist);renderHist();impReset();
   $('msg').textContent='Se agregaron '+add+(add===1?' entrenamiento':' entrenamientos')+(addT?' y '+addT+(addT===1?' turno.':' turnos.'):'.')+(repT?' Reemplazaste '+repT+(repT===1?' turno.':' turnos.'):'')+(addM?' Además '+addM+(addM===1?' meta nueva.':' metas nuevas.'):'');
+  if(useCfg){lsSet(KEY_C,cfgNow.c);if(cfgNow.x)lsSet(KEY_XR,cfgNow.x);$('msg').textContent+=' Se cargaron tus ajustes: la app se reinicia para aplicarlos.';setTimeout(function(){try{location.reload()}catch(e){}},1500)}
 };
 /* ===== Pausa visible (pesas) ===== */
 var pzStart=0,pzT=0,pzLast=-1;
@@ -3408,7 +3421,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 <script>
 (function(){
-  var APP_VERSION='v112';
+  var APP_VERSION='v113';
   var sp=document.getElementById('splash');
   if(!sp)return;
   document.getElementById('spVer').textContent=APP_VERSION;
