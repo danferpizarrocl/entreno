@@ -187,6 +187,65 @@ html.run #disp{flex:0 1 auto}
 .ibtns{display:flex;gap:clamp(6px,2vw,12px);flex:none}
 .ibtns button{width:clamp(40px,min(8vh,13vw),86px);height:clamp(40px,min(8vh,13vw),86px);border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);display:flex;align-items:center;justify-content:center;padding:0}
 .ibtns svg{width:55%;height:55%}
+
+#fcScr,#mqScr,#rcSum{position:fixed;inset:0;z-index:125;display:flex;flex-direction:column;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:var(--bg);color:var(--fg)}
+#fcScr[hidden],#mqScr[hidden],#rcSum[hidden],.mqv[hidden],#mqScr [hidden]{display:none!important}
+.mqtop{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px}
+.mqttl{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;min-width:0}.mqttl svg{width:24px;height:24px;flex:none}
+.mqcir{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--fg);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.mqcir svg{width:26px;height:26px}
+.mqask{flex:none;margin:0;text-align:center;font-size:18px;color:var(--muted)}
+.fcbig{flex:1 1 0;min-height:0;border:2px solid #000;border-radius:24px;font-family:var(--font-display,inherit);font-weight:700;font-size:clamp(38px,min(11vw,8vh),96px);display:flex;align-items:center;justify-content:center;gap:.3em;color:#000;cursor:pointer;padding:0}
+.fcbig .hmmed svg{width:1.7em;height:1.7em}
+#fcK{background:#39ff14}#fcM{background:#2B2B2B;color:#fff;border-color:#555}#fcM .hmmed{color:#fff}
+.fcbig.on{filter:brightness(.85)}
+.mqv{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px}
+.mqlab{flex:none;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.mqchips{flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mqchips button{border:2px solid var(--line);background:var(--surface);color:var(--fg);border-radius:18px;font-size:clamp(20px,5vw,30px);font-weight:700;cursor:pointer;padding:0}
+.mqchips button.on{background:#39ff14;color:#000;border-color:#000}
+.mqrow{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:10px;border:2px solid var(--line);background:var(--surface);border-radius:18px;padding:0 10px 0 16px}
+.mqrow>span{font-size:clamp(17px,4.4vw,24px);font-weight:700}
+.mqst{display:flex;align-items:center;gap:8px}
+.mqst button{width:clamp(52px,15vw,84px);height:clamp(44px,8vh,72px);border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font-size:30px;font-weight:700;cursor:pointer;padding:0}
+.mqst b{min-width:3.4em;text-align:center;font-size:clamp(22px,6vw,34px)}
+.mqnote{flex:none;color:var(--muted);font-size:14px;text-align:center}
+.mqlink{background:none;border:none;color:var(--accent);text-decoration:underline;font:inherit;cursor:pointer;padding:0 0 0 4px}
+#mqNamesBox{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:26vh;overflow:auto}
+#mqNamesBox input{min-width:0;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--fg);font-size:16px}
+.mqgo{flex:0 0 auto;min-height:clamp(64px,11vh,110px);border:2px solid #000;border-radius:22px;background:#39ff14;color:#000;font-family:var(--font-display,inherit);font-weight:700;font-size:clamp(24px,7vw,40px);cursor:pointer}
+.mqsec{flex:none;min-height:48px;border:2px solid var(--line);border-radius:16px;background:var(--surface);color:var(--fg);font-size:17px;font-weight:600;cursor:pointer}
+#mqRun{border-radius:0}
+#mqRun[data-ph="rest"]{background:#FFD60A;color:#000;margin:-14px;padding:14px;--fg:#000;--muted:#333;--line:#00000055}
+#mqSes{flex:none;text-align:center;font-size:clamp(18px,5vw,26px);font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted)}
+.mqmid{flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+#mqBigN,#mqAskN,#mqRestN{font-family:var(--font-display,inherit);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;font-size:clamp(90px,min(34vw,26vh),300px)}
+.mqcap{font-size:clamp(16px,4.6vw,26px);font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.mqpair{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mqbox{border:2px solid var(--line);background:var(--surface);border-radius:18px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;color:var(--fg)}
+.mqbox small{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.mqbox b{font-size:clamp(22px,6vw,34px)}
+.mqbox i{font-style:normal;font-size:13px;color:var(--muted);min-height:1.2em}
+.mqpm{display:flex;gap:8px}
+.mqpm button{width:44px;height:36px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font-size:22px;font-weight:700;cursor:pointer;padding:0}
+.mqdone{flex:0 0 auto;min-height:clamp(84px,17vh,150px);border:2px solid #000;border-radius:24px;background:#39ff14;color:#000;font-family:var(--font-display,inherit);font-weight:800;font-size:clamp(28px,8vw,48px);cursor:pointer}
+.mqctl{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mqctl button,#mqEnd{position:relative;overflow:hidden;min-height:clamp(52px,8vh,76px);border:2px solid var(--line);border-radius:16px;background:var(--surface);color:var(--fg);font-size:clamp(15px,4vw,20px);font-weight:700;cursor:pointer;padding:0 4px}
+.mqctl button:disabled{opacity:.35}
+.mqctl small,#mqEnd small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+#mqEnd{min-height:48px;padding:0 14px}
+.hl::after{content:"";position:absolute;left:0;top:0;bottom:0;background:rgba(255,45,45,.35);animation:mqhl .9s linear forwards}
+@keyframes mqhl{from{width:0}to{width:100%}}
+.mqask2{display:flex;align-items:center;justify-content:center;gap:14px}
+.mqask2 button{width:clamp(76px,22vw,130px);height:clamp(76px,22vw,130px);border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--fg);font-size:44px;font-weight:700;cursor:pointer;padding:0}
+#mqRestNx{font-size:clamp(18px,5vw,28px);font-weight:700}
+#mqPz{font-weight:800;font-size:clamp(18px,5vw,28px);color:#ff9100}
+.rcl{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.rcp{display:flex;align-items:center;gap:14px;border:2px solid var(--line);background:var(--surface);border-radius:20px;padding:16px}
+.rcp>b{flex:none;width:44px;height:44px;border-radius:50%;background:#39ff14;color:#000;display:flex;align-items:center;justify-content:center;font-size:22px}
+.rcp strong{display:block;font-size:clamp(20px,5.6vw,28px)}.rcp small{display:block;color:var(--muted);font-size:clamp(14px,4vw,18px);margin-top:2px}
+.rcp.m b{background:#2B2B2B;color:#fff}
+#rcEst{flex:none;text-align:center;color:var(--muted);font-size:17px}
 #home{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
 #home[hidden]{display:none!important}
 .hmtop{display:flex;align-items:center;justify-content:space-between;gap:10px}.hmtop h1{font-size:16px;text-transform:none}
@@ -856,7 +915,7 @@ body.rwopen{overflow:hidden}
   <div id="home" role="navigation" aria-label="Inicio">
   <button type="button" id="rwHome" hidden><span class="rwe" aria-hidden="true">🏆</span><span class="rwt"><span id="rwHomeT">Tu año en Kettlebell Training ya está listo</span><small>Disponible hasta el 1 de enero</small></span></button>
         <div id="hmBody">
-      <div class="hmbigs"><button type="button" class="hmb hmf" id="hmF"><span class="hmmed"><svg viewBox="1.6 1.6 20.8 20.8" aria-hidden="true"><circle cx="12" cy="15" r="7" fill="currentColor"/><path d="M7.4 9.6C6 5.2 8.2 2.8 12 2.8s6 2.4 4.6 6.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>Fuerza</span></button><button type="button" class="hmb hmc" id="hmC"><span class="hmmed"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9.5" y="1.5" width="5" height="2.6" rx="1" fill="currentColor"/><circle cx="12" cy="13.6" r="8.6" fill="currentColor"/><path d="M12 8.6v5.4l3.3 2" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Cardio</span></button></div>
+      <div class="hmbigs"><button type="button" class="hmb hmf" id="hmF"><span class="hmmed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 14a5 5 0 0 0-7.584 2" fill="none" stroke="#39ff14" stroke-width="2" stroke-linecap="round"/><path d="M9.964 6.825C8.019 7.977 9.5 13 8 15" fill="none" stroke="#39ff14" stroke-width="2" stroke-linecap="round"/></svg></span><span>Fuerza</span></button><button type="button" class="hmb hmc" id="hmC"><span class="hmmed"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9.5" y="1.5" width="5" height="2.6" rx="1" fill="currentColor"/><circle cx="12" cy="13.6" r="8.6" fill="currentColor"/><path d="M12 8.6v5.4l3.3 2" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Cardio</span></button></div>
       <div class="hmside"><button type="button" class="hmb hmr" id="hmR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/></svg><span>Rutina completa</span></button><button type="button" class="hmb hmh" id="hmH" aria-label="Registro de entrenamientos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="13" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7h4M3 12h4M3 17h4M10 8h6M10 12h6M10 16h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="hmsplit"><button type="button" class="hmb hmh hmt" id="hmT" aria-label="Turnos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.795 21h-6.795a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496v1.504l1 1"/></svg></button><button type="button" class="hmb hmg" id="hmCfg" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button></div></div>
     </div>
   </div>
@@ -966,6 +1025,45 @@ body.rwopen{overflow:hidden}
     <div id="rgErr" class="ge" role="alert"></div>
     <div class="gb" id="rgBtns"><button type="button" id="rgNo">Cancelar</button><button type="button" id="rgOk" class="pri">Crear</button></div>
     <div class="gb" id="rgAsk" hidden><button type="button" id="rgKeep">Dejar los míos</button><button type="button" id="rgRep" class="pri">Reemplazar</button></div></div></div>
+
+  <div id="fcScr" hidden>
+    <div class="mqtop"><button type="button" class="mqcir" id="fcHome" aria-label="Inicio"></button><span class="mqttl" id="fcTtl">Fuerza</span><button type="button" class="mqcir" id="fcBack" aria-label="Volver" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button></div>
+    <p class="mqask">¿Con qué vas a entrenar?</p>
+    <button type="button" class="fcbig" id="fcK"><span class="hmmed"><svg viewBox="1.6 1.6 20.8 20.8" aria-hidden="true"><circle cx="12" cy="15" r="7" fill="currentColor"/><path d="M7.4 9.6C6 5.2 8.2 2.8 12 2.8s6 2.4 4.6 6.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>Kettlebell</span></button>
+    <button type="button" class="fcbig" id="fcM"><span class="hmmed"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="8" width="3.2" height="8" rx="1" fill="currentColor"/><rect x="4.6" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="8.2" y="10.6" width="7.6" height="2.8" fill="currentColor"/><rect x="15.8" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="19.8" y="8" width="3.2" height="8" rx="1" fill="currentColor"/></svg></span><span>Máquinas</span></button>
+  </div>
+  <div id="mqScr" hidden>
+    <div id="mqSet" class="mqv">
+      <div class="mqtop"><button type="button" class="mqcir" id="mqHome" aria-label="Inicio"></button><span class="mqttl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="8" width="3.2" height="8" rx="1" fill="currentColor"/><rect x="4.6" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="8.2" y="10.6" width="7.6" height="2.8" fill="currentColor"/><rect x="15.8" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="19.8" y="8" width="3.2" height="8" rx="1" fill="currentColor"/></svg> Máquinas</span><button type="button" class="mqcir" id="mqBackT" aria-label="Volver" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button></div>
+      <div class="mqlab">RUTINA</div>
+      <div class="mqchips" id="mqChips"><button type="button" data-r="Pecho">Pecho</button><button type="button" data-r="Piernas">Piernas</button><button type="button" data-r="Brazos">Brazos</button><button type="button" data-r="Otra">Otra</button></div>
+      <div class="mqrow" data-k="m"><span>Máquinas</span><div class="mqst"><button type="button" data-d="-1" aria-label="Menos">&minus;</button><b>4</b><button type="button" data-d="1" aria-label="Más">+</button></div></div>
+      <div class="mqrow" data-k="s"><span>Series</span><div class="mqst"><button type="button" data-d="-1" aria-label="Menos">&minus;</button><b>4</b><button type="button" data-d="1" aria-label="Más">+</button></div></div>
+      <div class="mqrow" data-k="p"><span>Repeticiones</span><div class="mqst"><button type="button" data-d="-1" aria-label="Menos">&minus;</button><b>12</b><button type="button" data-d="1" aria-label="Más">+</button></div></div>
+      <div class="mqrow" data-k="d"><span>Descanso</span><div class="mqst"><button type="button" data-d="-1" aria-label="Menos">&minus;</button><b>75 s</b><button type="button" data-d="1" aria-label="Más">+</button></div></div>
+      <div class="mqnote">Se llaman Máquina 1, 2, 3… <button type="button" class="mqlink" id="mqNames">Ponerles nombre</button></div>
+      <div id="mqNamesBox" hidden></div>
+      <button type="button" class="mqgo" id="mqGo">Empezar</button>
+    </div>
+    <div id="mqRun" class="mqv" data-ph="work" hidden>
+      <div class="mqtop"><span class="mqttl" id="mqTtl"></span><button type="button" id="mqEnd">Terminar<small>mantén pulsado</small></button></div>
+      <div id="mqSes">Sesión 0:00</div>
+      <div class="mqmid" id="mqWorkB"><div id="mqPz" hidden>EN PAUSA</div><div id="mqBigN">12</div><div class="mqcap">REPETICIONES</div></div>
+      <div class="mqmid" id="mqAskB" hidden><div class="mqcap">¿CUÁNTAS HICISTE?</div><div class="mqask2"><button type="button" id="mqAskM" aria-label="Menos">&minus;</button><div id="mqAskN">12</div><button type="button" id="mqAskP" aria-label="Más">+</button></div></div>
+      <div class="mqmid" id="mqRestB" hidden><div class="mqcap">DESCANSO</div><div id="mqRestN">1:15</div><div id="mqRestNx"></div><div class="mqcap" id="mqRestPv"></div></div>
+      <div class="mqpair" id="mqPair"><div class="mqbox"><small>SERIE</small><b id="mqSerB">1 de 4</b><div class="mqpm"><button type="button" id="mqSerM" aria-label="Quitar una serie">&minus;</button><button type="button" id="mqSerP" aria-label="Agregar una serie">+</button></div></div><div class="mqbox"><small>MÁQUINA</small><b id="mqMaqB">1 de 4</b><i id="mqMaqN"></i></div></div>
+      <button type="button" class="mqdone" id="mqDone">Terminé la serie</button>
+      <button type="button" class="mqdone" id="mqConf" hidden>Confirmar 12</button>
+      <button type="button" class="mqdone" id="mqSkipR" hidden>Empezar serie ya</button>
+      <div class="mqctl" id="mqCtl"><button type="button" id="mqPause">Pausa</button><button type="button" id="mqNext">Siguiente</button><button type="button" id="mqRst">Reiniciar<small>mantén</small></button></div>
+    </div>
+  </div>
+  <div id="rcSum" hidden>
+    <div class="mqtop"><button type="button" class="mqcir" id="rcHome" aria-label="Inicio"></button><span class="mqttl">Tu rutina completa</span><button type="button" class="mqcir" id="rcBack" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button></div>
+    <div class="rcl" id="rcList"></div>
+    <div id="rcEst" hidden></div>
+    <button type="button" class="mqgo" id="rcGo">Empezar</button>
+  </div>
   <div id="limBox" role="alertdialog" aria-modal="true" aria-labelledby="limTitle" hidden><div id="limCard"><p id="limTitle"></p><small id="limTxt"></small><small id="limWait" hidden></small><div class="lb"><button type="button" id="limExp" class="pri">Exportar ahora</button><button type="button" id="limOk">Entendido</button></div></div></div>
 
   <div id="rstBox" role="alertdialog" aria-modal="true" aria-labelledby="rstTitle" hidden>
@@ -1035,7 +1133,7 @@ body.rwopen{overflow:hidden}
     <textarea id="evTxt" readonly rows="9" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;padding:8px"></textarea>
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 14px"><button type="button" id="evCopy" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Copiar</button><button type="button" id="evClr" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Borrar</button><small id="evMsg" class="xnote"></small></div>
   </details>
-  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 113</small>
+  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 114</small>
   </div></div>
 
   <div class="panel" id="histPanel" role="dialog" aria-label="Registro" hidden><div class="pin"><div class="phead"><h2>Registro</h2><div class="phb"><button type="button" class="hic" id="histClose" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button></div></div>
@@ -2114,7 +2212,7 @@ function chartHTML(){
     +'<div class="hst-l">'+lg+'</div>'+box+'</div>';
 }
 function fmtHM(sec){var tm=Math.floor(sec/60),h=Math.floor(tm/60),m=tm%60;return h?h+' h '+m+' min':m+' min'}
-function cfgStr(e){if(e.t==='c')return (e.m==='t'&&e.g)?'Temporizador '+Math.round(e.g/60)+' min':'Cronómetro';return e.S+' series × '+e.E+' ejercicios · ejercicio '+fmtU(e.w)}
+function cfgStr(e){if(e.mq){var tr=0;(e.mq.reps||[]).forEach(function(a){(a||[]).forEach(function(x){tr+=+x||0})});return 'Máquinas · '+e.mq.n+' · '+e.mq.m+' máquinas · '+e.mq.s+' series × '+e.mq.p+' repeticiones'+(tr?' · hiciste '+tr:'')}if(e.t==='c')return (e.m==='t'&&e.g)?'Temporizador '+Math.round(e.g/60)+' min':'Cronómetro';return e.S+' series × '+e.E+' ejercicios · ejercicio '+fmtU(e.w)}
 function openDel(target){
   delTarget=target;$('delYes').textContent='Sí, borrar';
   if(target==='merge'){
@@ -2573,7 +2671,7 @@ $('openHist').onclick=function(){fltY={};fltM={};try{renderHist()}catch(e){}open
 $('cfgClose').onclick=function(){closeP('cfgPanel')};
 $('histClose').onclick=function(){closeP('histPanel')};
 var impPend=null,impPendT=[],impPendM=[],impClash=[],impCfg=null,EXP_TAG='ENTRENO1:';
-function cfgLine(){var c=lsGet(KEY_C),x=lsGet(KEY_XR);if(!c||typeof c!=='object')return '';var o={c:c};if(x&&typeof x==='object')o.x=x;return 'CONFIG1:'+JSON.stringify(o)+'\n'}
+function cfgLine(){var c=lsGet(KEY_C),x=lsGet(KEY_XR);if(!c||typeof c!=='object')return '';var o={c:c},q=lsGet(KEY_MQ);if(x&&typeof x==='object')o.x=x;if(q&&typeof q==='object')o.q=q;return 'CONFIG1:'+JSON.stringify(o)+'\n'}
 function metasLine(){var m=lsObj('goalMS'),y=lsObj('goalY');if(!Object.keys(m).length&&!Object.keys(y).length)return '';return 'METAS1:'+JSON.stringify({m:m,y:y})+'\n'}
 function impReset(){impCfg=null;$('impOpts').hidden=true;impPend=null;impPendT=[];impPendM=[];impClash=[];$('impClash').innerHTML='';$('impBox').hidden=true;$('impTxt').value='';$('impInfo').textContent='';$('impYes').hidden=true}
 function buildExport(){
@@ -2635,6 +2733,8 @@ $('impChk').onclick=function(){
     var n=function(v){return isFinite(v)?Math.max(0,Math.round(v)):0};
     var c={id:Math.round(e.id),ts:e.ts,dur:n(e.dur),S:n(e.S),E:n(e.E),w:n(e.w),st:n(e.st),r:n(e.r),sr:n(e.sr),done:!!e.done};
     if(e.t==='c'){c.t='c';c.m=e.m==='t'?'t':'c';c.g=n(e.g)}
+    if(e.mq&&typeof e.mq==='object'){var q=e.mq,cl=function(x){return Math.max(0,Math.min(999,Math.round(+x||0)))};
+      c.mq={n:MQR.indexOf(q.n)>=0?q.n:'Otra',m:Math.min(20,n(q.m)),s:Math.min(20,n(q.s)),p:Math.min(100,n(q.p)),reps:Array.isArray(q.reps)?q.reps.slice(0,20).map(function(a){return Array.isArray(a)?a.slice(0,20).map(cl):[]}):[]}}
     if(isFinite(e.rt))c.rt=Math.round(e.rt);
     if(isFinite(e.mg)&&e.mg>1)c.mg=Math.round(e.mg);
     good.push(c);if(!have[c.id]){have[c.id]=1;fresh++}
@@ -2644,7 +2744,7 @@ $('impChk').onclick=function(){
   impCfg=null;
   var ci=t.indexOf('CONFIG1:');
   if(ci>=0){try{var cl=t.indexOf('\n',ci),co=JSON.parse(t.slice(ci+8,cl<0?undefined:cl));
-    if(co&&co.c&&typeof co.c==='object'&&!Array.isArray(co.c)){impCfg={c:co.c,x:(co.x&&isFinite(co.x.s)&&co.x.s>=10&&co.x.s<=1800)?{s:Math.round(co.x.s)}:null}}}catch(e){impCfg=null}}
+    if(co&&co.c&&typeof co.c==='object'&&!Array.isArray(co.c)){impCfg={c:co.c,x:(co.x&&isFinite(co.x.s)&&co.x.s>=10&&co.x.s<=1800)?{s:Math.round(co.x.s)}:null,q:(co.q&&typeof co.q==='object')?mqClean(co.q):null}}}catch(e){impCfg=null}}
   $('impCfgL').hidden=!impCfg;$('impReg').checked=true;$('impCfgK').checked=true;$('impOpts').hidden=!impCfg;
   var ti=t.indexOf('TURNOS1:');
   if(ti>=0){try{var tl=t.indexOf('\n',ti),ts=t.slice(t.indexOf('[',ti),tl<0?undefined:tl),ta=JSON.parse(ts);
@@ -2688,7 +2788,7 @@ $('impYes').onclick=function(){
   if(hist.length>1000)hist=hist.slice(0,1000);
   lsSet(KEY_H,hist);renderHist();impReset();
   $('msg').textContent='Se agregaron '+add+(add===1?' entrenamiento':' entrenamientos')+(addT?' y '+addT+(addT===1?' turno.':' turnos.'):'.')+(repT?' Reemplazaste '+repT+(repT===1?' turno.':' turnos.'):'')+(addM?' Además '+addM+(addM===1?' meta nueva.':' metas nuevas.'):'');
-  if(useCfg){lsSet(KEY_C,cfgNow.c);if(cfgNow.x)lsSet(KEY_XR,cfgNow.x);$('msg').textContent+=' Se cargaron tus ajustes: la app se reinicia para aplicarlos.';setTimeout(function(){try{location.reload()}catch(e){}},1500)}
+  if(useCfg){lsSet(KEY_C,cfgNow.c);if(cfgNow.x)lsSet(KEY_XR,cfgNow.x);if(cfgNow.q)lsSet(KEY_MQ,cfgNow.q);$('msg').textContent+=' Se cargaron tus ajustes: la app se reinicia para aplicarlos.';setTimeout(function(){try{location.reload()}catch(e){}},1500)}
 };
 /* ===== Pausa visible (pesas) ===== */
 var pzStart=0,pzT=0,pzLast=-1;
@@ -2753,8 +2853,10 @@ function rtCur(){return RT.stage===1?RT.first:(RT.first==='f'?'c':'f')}
 function rtCalc(){
   var now=Date.now(),cur=rtCur(),oth=cur==='f'?'c':'f',done=0;
   RT.parts.forEach(function(e){done+=e.dur});
-  var fP=cfg.total,cP=rMode==='t'?rMin*60:null,curEl=0,curPlan,curRem=0;
-  if(cur==='f'){
+  var fP=RT.fm==='m'?null:cfg.total,cP=rMode==='t'?rMin*60:null,curEl=0,curPlan,curRem=0;
+  if(cur==='f'&&RT.fm==='m'){
+    curEl=MQ.on?Math.floor(mqEl()/1000):0;curPlan=null;curRem=null;
+  }else if(cur==='f'){
     curEl=started?Math.floor(elapsedMs()/1000):0;curPlan=fP;
     if(started&&ph[idx]){curRem=Math.ceil(rem/1000);for(var i=idx+1;i<ph.length;i++)curRem+=ph[i].d}else curRem=fP;
   }else{
@@ -2766,7 +2868,7 @@ function rtCalc(){
   var othPlan=RT.stage===1?(oth==='f'?fP:cP):0,unk=(curPlan==null)||(RT.stage===1&&othPlan==null);
   var plan=(RT.stage===2?done:0)+(curPlan||0)+(othPlan||0);
   var wall=RT.stage===1?(othPlan||0)+(oth==='c'?rPrep:0):0;
-  return {plan:plan,unk:unk,llevas:done+curEl,end:(unk||curRem==null)?null:now+(curRem+wall)*1000,ord:RT.first==='f'?'fuerza + cardio':'cardio + fuerza'};
+  return {plan:plan,unk:unk,llevas:done+curEl,end:(unk||curRem==null)?null:now+(curRem+wall)*1000,ord:RT.first==='f'?(RT.fm==='m'?'máquinas + cardio':'fuerza + cardio'):(RT.fm==='m'?'cardio + máquinas':'cardio + fuerza')};
 }
 function rtFillBox(b,s,x,c){
   $(b).textContent=fmtDur(c.plan)+(c.unk?'+':'');
@@ -2780,7 +2882,7 @@ function rtShowF(){
 }
 function rtFillF(){if(RT.on&&started)rtFillBox('rtTB','rtTS','rtX',rtCalc())}
 function rtFillR(){if(RT.on&&R.on&&!$('rsRt').hidden)rtFillBox('rsRB','rsRS','rsX',rtCalc())}
-function rtLbl(w){return w==='f'?'Fuerza':'Cardio'}
+function rtLbl(w){return w==='f'?(RT.fm==='m'?'Máquinas':'Fuerza'):'Cardio'}
 function rtStart(w){
   evLog('RUTINA COMPLETA · arranca parte: '+(w==='c'?'Cardio':'Fuerza'));
   if(w==='c'){
@@ -2788,9 +2890,10 @@ function rtStart(w){
     R={on:false,fin:false,run:false};
     rStartRun();
   }else{
-    if(started)return;
+    if(started||MQ.on)return;
     try{$('runScr').hidden=true}catch(e){}
     R={on:false,fin:false,run:false};
+    if(RT.fm==='m'){mqBegin();return}
     $('go').click();
   }
 }
@@ -2840,8 +2943,11 @@ $('frzBackT').onclick=function(){$('frzBack').click()};
 $('rmBackT').onclick=function(){$('rmBack').click()};
 function cfShow(w){
   closeP('rtMenu');closeP('frzPanel');closeP('runMenu');
+  $('fcScr').hidden=true;$('rcSum').hidden=true;if(!MQ.on)$('mqScr').hidden=true;
   if(w==='menu'){rtBPaint();openP('rtMenu');return}
   var nx=w===CF.first;
+  if(w==='f'&&!CF.fm){fcOpen(true);return}
+  if(w==='f'&&CF.fm==='m'){mqOpen(true);return}
   if(w==='f'){
     cfHead(true);$('frzBackT').hidden=false;
     $('frzNext').hidden=!nx;$('frzStart').hidden=nx;$('frzBack').hidden=false;
@@ -2855,29 +2961,216 @@ function cfShow(w){
 }
 function rmHead(on){var c=$('rmClose');if(on){c.textContent='Listo';c.classList.remove('hic');c.removeAttribute('aria-label')}else{c.innerHTML=HOUSE_SVG;c.classList.add('hic');c.setAttribute('aria-label','Inicio')}}
 function cfNormal(){
-  CF.on=false;
+  CF.on=false;CF.fm=null;
   cfHead(false);$('frzBackT').hidden=true;$('rmBackT').hidden=true;$('frzNext').hidden=true;$('frzStart').hidden=true;$('frzBack').hidden=true;
   $('rmGo').textContent='Iniciar carrera';$('rmBack').hidden=true;rmHead(false);
 }
-function rtBegin(){
-  if(started||R.on)return;
+function rtBegin(){if(started||R.on||MQ.on)return;rcShow()}
+function rtGo(){
+  if(started||R.on||MQ.on)return;
+  $('rcSum').hidden=true;
   ensureAudio();rtOrd=CF.first;rSave();
   closeP('frzPanel');closeP('runMenu');closeP('rtMenu');
-  var now=Date.now(),f=CF.first;
+  var now=Date.now(),f=CF.first,CF_fm=CF.fm;
   cfNormal();
-  RT={on:true,id:now,stage:1,first:f,t0:now,last:now,parts:[]};
+  RT={on:true,id:now,stage:1,first:f,t0:now,last:now,parts:[],fm:(CF_fm==='m'?'m':'k')};
   rtStart(f);
 }
 $('openRt').onclick=function(){ensureAudio();cfNormal();CF.first=rtOrd;rtBPaint();openP('rtMenu')};
 $('rtClose').onclick=function(){var b=this;b.classList.add('on');setTimeout(function(){b.classList.remove('on');cfNormal();closeP('rtMenu')},220)};
-function rtPick(w){CF.on=true;CF.first=w;rtOrd=w;rSave();rtBPaint();setTimeout(function(){if(CF.on&&CF.first===w)cfShow(w)},220)}
+function rtPick(w){CF.on=true;CF.fm=null;CF.first=w;rtOrd=w;rSave();rtBPaint();setTimeout(function(){if(CF.on&&CF.first===w)cfShow(w)},220)}
 $('rtBF').onclick=function(){rtPick('f')};
 $('rtBC').onclick=function(){rtPick('c')};
 $('openFrz').onclick=function(){cfNormal();openP('frzPanel')};
 function homeHide(){$('home').hidden=true}
 function homeShow(){$('home').hidden=false}
 function hmGo(b,fn){b.classList.add('on');setTimeout(function(){b.classList.remove('on');fn()},220)}
-$('hmF').onclick=function(){hmGo(this,homeHide)};
+$('hmF').onclick=function(){hmGo(this,function(){fcOpen(false)})};
+var DBSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="8" width="3.2" height="8" rx="1" fill="currentColor"/><rect x="4.6" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="8.2" y="10.6" width="7.6" height="2.8" fill="currentColor"/><rect x="15.8" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="19.8" y="8" width="3.2" height="8" rx="1" fill="currentColor"/></svg>';
+/* ===== Modo Máquinas ===== */
+var KEY_MQ='tempEntreno.mq',MQR=['Pecho','Piernas','Brazos','Otra'],MQ={on:false},mqRt=false,mqTI=0,fcRt=false;
+function mqClean(c){
+  var o={r:'Pecho',m:4,s:4,p:12,d:75,n:[]};
+  function g(k,a,b){var v=Math.round(+c[k]);if(isFinite(v)&&v>=a&&v<=b)o[k]=v}
+  if(c&&typeof c==='object'){
+    if(MQR.indexOf(c.r)>=0)o.r=c.r;
+    g('m',1,20);g('s',1,20);g('p',1,100);g('d',0,900);
+    if(Array.isArray(c.n))o.n=c.n.slice(0,20).map(function(x){return String(x==null?'':x).slice(0,30)});
+  }
+  return o;
+}
+var MQC=mqClean(lsGet(KEY_MQ));
+function mqSave(){lsSet(KEY_MQ,MQC)}
+function mqName(i){var q=MQ.on?MQ.cfg:MQC;return String(q.n[i]||'').trim()||('Máquina '+(i+1))}
+var MQLIM={m:[1,20,1],s:[1,20,1],p:[1,100,1],d:[0,900,15]};
+function mqNamesPaint(){
+  var b=$('mqNamesBox');if(b.hidden)return;b.innerHTML='';
+  for(var i=0;i<MQC.m;i++){(function(i){var t=document.createElement('input');t.type='text';t.maxLength=30;t.placeholder='Máquina '+(i+1);t.value=MQC.n[i]||'';t.oninput=function(){MQC.n[i]=t.value;mqSave()};b.appendChild(t)})(i)}
+}
+function mqPaint(){
+  [].forEach.call($('mqChips').children,function(b){b.classList.toggle('on',b.getAttribute('data-r')===MQC.r)});
+  ['m','s','p','d'].forEach(function(k){document.querySelector('#mqSet .mqrow[data-k="'+k+'"] b').textContent=MQC[k]+(k==='d'?' s':'')});
+  mqNamesPaint();
+}
+function mqView(v){$('mqSet').hidden=v!=='set';$('mqRun').hidden=v!=='run'}
+function mqOpen(rt){
+  mqRt=!!rt;ensureAudio();$('mqScr').hidden=false;mqView('set');mqPaint();
+  $('mqGo').textContent=rt?(CF.first==='f'?'Configurar rutina de cardio':'Ver resumen'):'Empezar';
+  $('mqBackT').hidden=!rt;
+}
+function mqHomeBtn(){$('mqScr').hidden=true;if(mqRt){cfNormal()}}
+$('mqHome').onclick=mqHomeBtn;
+$('mqBackT').onclick=function(){CF.fm=null;cfShow('f')};
+$('mqChips').onclick=function(e){var b=e.target.closest('button');if(!b)return;MQC.r=b.getAttribute('data-r');mqSave();mqPaint()};
+$('mqSet').addEventListener('click',function(e){
+  var b=e.target.closest('.mqrow button');if(!b)return;
+  var k=b.parentNode.parentNode.getAttribute('data-k'),L=MQLIM[k],v=MQC[k]+(+b.getAttribute('data-d'))*L[2];
+  MQC[k]=Math.max(L[0],Math.min(L[1],v));mqSave();mqPaint();
+});
+$('mqNames').onclick=function(){var b=$('mqNamesBox');b.hidden=!b.hidden;mqNamesPaint()};
+$('mqGo').onclick=function(){
+  ensureAudio();
+  if(mqRt){if(CF.first==='f')cfShow('c');else rtBegin();return}
+  mqBegin();
+};
+function mqEl(){return MQ.acc+((MQ.paused||!MQ.run0)?0:Date.now()-MQ.run0)}
+function mqV(seq,txt){try{if(voiceActive())say(seq,txt)}catch(e){}}
+function mqNew(){var now=Date.now();return {on:true,paused:false,acc:0,run0:now,t0:now,m:0,s:0,ph:'work',restEnd:0,restLeft:0,lastL:-1,reps:[],ask:0,prev:0,rt:!!RT.on,cfg:{r:MQC.r,m:MQC.m,s:MQC.s,p:MQC.p,d:MQC.d,n:MQC.n.slice()}}}
+function mqBegin(){
+  if(MQ.on)return;
+  ensureAudio();MQ=mqNew();
+  if(RT.on)homeHide();
+  $('fcScr').hidden=true;$('mqScr').hidden=false;mqView('run');
+  mqTI=setInterval(mqTick,250);wlOn();kaStart();
+  evLog('MÁQUINAS · empieza: '+MQ.cfg.r+' · '+MQ.cfg.m+' máquinas × '+MQ.cfg.s+' series × '+MQ.cfg.p);
+  mqPaintRun();mqSayWork();
+}
+function mqSayWork(){
+  var s=MQ.s;
+  if(s===0)mqV(['mq0'],mqName(MQ.m)+'. Serie 1');else mqV(s<12?['serie','n'+(s+1)]:['mq0'],'Serie '+(s+1));
+}
+function mqClock(){$('mqSes').textContent='Sesión '+fmtDur(Math.floor(mqEl()/1000))}
+function mqPaintRun(){
+  var q=MQ.cfg,ph=MQ.ph,pz=MQ.paused;
+  $('mqRun').setAttribute('data-ph',ph);
+  $('mqTtl').innerHTML=DBSVG+'<span>'+(q.r==='Otra'?'Máquinas':'Rutina de '+q.r.toLowerCase())+'</span>';
+  $('mqWorkB').hidden=ph!=='work';$('mqAskB').hidden=ph!=='ask';$('mqRestB').hidden=ph!=='rest';
+  $('mqDone').hidden=ph!=='work';$('mqConf').hidden=ph!=='ask';$('mqSkipR').hidden=ph!=='rest';
+  $('mqCtl').hidden=ph==='ask';$('mqPair').hidden=ph==='ask';
+  $('mqBigN').textContent=q.p;$('mqPz').hidden=!(pz&&ph==='work');
+  $('mqSerB').textContent=(MQ.s+1)+' de '+q.s;$('mqMaqB').textContent=(MQ.m+1)+' de '+q.m;$('mqMaqN').textContent=mqName(MQ.m);
+  $('mqAskN').textContent=MQ.ask;$('mqConf').textContent='Confirmar '+MQ.ask;
+  $('mqPause').textContent=pz?'Seguir':'Pausa';
+  $('mqNext').disabled=!(ph==='work'&&MQ.m<q.m-1);
+  $('mqSerM').disabled=q.s<=MQ.s+1;
+  if(ph==='rest'){
+    $('mqRestNx').textContent='Sigue: '+mqName(MQ.m)+' · Serie '+(MQ.s+1);
+    $('mqRestPv').textContent='Última: '+MQ.prev+' repeticiones';
+    $('mqRestN').textContent=fmtDur(pz?Math.ceil(MQ.restLeft/1000):Math.max(0,Math.ceil((MQ.restEnd-Date.now())/1000)));
+  }
+  mqClock();
+}
+function mqTick(){
+  if(!MQ.on)return;
+  mqClock();
+  if(MQ.ph==='rest'&&!MQ.paused){
+    var l=Math.ceil((MQ.restEnd-Date.now())/1000);
+    if(l<=0){mqToWork();return}
+    if(l!==MQ.lastL){MQ.lastL=l;$('mqRestN').textContent=fmtDur(l);if(l<=3)try{play(SND.restEnd)}catch(e){}}
+  }
+}
+function mqToWork(){
+  MQ.ph='work';mqPaintRun();
+  try{play(SND.seriesStart)}catch(e){}
+  setTimeout(mqSayWork,500);
+}
+$('mqDone').onclick=function(){
+  if(!MQ.on||MQ.paused||MQ.ph!=='work')return;
+  MQ.ph='ask';MQ.ask=MQ.cfg.p;mqPaintRun();try{play(SND.restStart)}catch(e){}
+};
+$('mqAskM').onclick=function(){MQ.ask=Math.max(0,MQ.ask-1);mqPaintRun()};
+$('mqAskP').onclick=function(){MQ.ask=Math.min(999,MQ.ask+1);mqPaintRun()};
+$('mqConf').onclick=function(){
+  if(!MQ.on||MQ.ph!=='ask')return;
+  var a=MQ.reps[MQ.m]=MQ.reps[MQ.m]||[];a[MQ.s]=MQ.ask;
+  var q=MQ.cfg,lastS=MQ.s>=q.s-1,lastM=MQ.m>=q.m-1;
+  if(lastS&&lastM){mqFinish(true);return}
+  MQ.prev=MQ.ask;
+  if(lastS){MQ.m++;MQ.s=0}else MQ.s++;
+  if(q.d>0){
+    MQ.ph='rest';MQ.restEnd=Date.now()+q.d*1000;MQ.lastL=-1;
+    mqPaintRun();mqV(['desc'],'Descansa');
+  }else mqToWork();
+};
+$('mqSkipR').onclick=function(){if(MQ.on&&MQ.ph==='rest'&&!MQ.paused)mqToWork()};
+$('mqPause').onclick=function(){
+  if(!MQ.on||MQ.ph==='ask')return;
+  var now=Date.now();
+  if(!MQ.paused){MQ.acc+=now-MQ.run0;MQ.run0=0;MQ.paused=true;if(MQ.ph==='rest')MQ.restLeft=Math.max(0,MQ.restEnd-now)}
+  else{MQ.paused=false;MQ.run0=now;if(MQ.ph==='rest')MQ.restEnd=now+MQ.restLeft}
+  mqPaintRun();
+};
+$('mqNext').onclick=function(){
+  if(!MQ.on||MQ.paused||MQ.ph!=='work'||MQ.m>=MQ.cfg.m-1)return;
+  MQ.m++;MQ.s=0;mqPaintRun();mqSayWork();
+};
+$('mqSerP').onclick=function(){if(MQ.on&&MQ.cfg.s<20){MQ.cfg.s++;mqPaintRun()}};
+$('mqSerM').onclick=function(){if(MQ.on&&MQ.cfg.s>MQ.s+1){MQ.cfg.s--;mqPaintRun()}};
+function mqHold(b,fn){
+  var t=0;
+  function en(){if(t){clearTimeout(t);t=0}b.classList.remove('hl')}
+  b.addEventListener('pointerdown',function(e){e.preventDefault();en();b.classList.add('hl');t=setTimeout(function(){t=0;b.classList.remove('hl');fn()},900)});
+  ['pointerup','pointerleave','pointercancel'].forEach(function(n){b.addEventListener(n,en)});
+  b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}});
+}
+mqHold($('mqRst'),function(){
+  if(!MQ.on)return;var rt=MQ.rt,cf=MQ.cfg;MQ=mqNew();MQ.rt=rt;MQ.cfg=cf;
+  evLog('MÁQUINAS · reiniciada');mqPaintRun();mqSayWork();
+});
+mqHold($('mqEnd'),function(){mqFinish(false)});
+function mqFinish(done){
+  if(!MQ.on)return;
+  var el=mqEl(),q=MQ.cfg,any=false,reps=[];
+  clearInterval(mqTI);mqTI=0;wlOff();kaStop();
+  for(var i=0;i<q.m;i++){var a=[],src=MQ.reps[i]||[];for(var j=0;j<q.s;j++){if(src[j]!=null){a.push(+src[j]||0);any=true}}reps.push(a)}
+  var e={id:Date.now(),ts:new Date(MQ.t0).toISOString(),dur:Math.round(el/1000),S:q.s,E:q.m,w:0,st:0,r:q.d,sr:0,done:!!done,mq:{n:q.r,m:q.m,s:q.s,p:q.p,reps:reps}};
+  var rt=MQ.rt&&RT.on;if(rt)e.rt=RT.id;
+  MQ={on:false};$('mqScr').hidden=true;
+  evLog('MÁQUINAS · termina: '+(done?'completa':'incompleta')+' · '+fmtDur(e.dur));
+  if(done){try{play(SND.cycleEnd)}catch(x){}mqV(['fin'],'Terminaste')}
+  if(!any){if(rt)setTimeout(function(){rtPartDone(null,false)},300);return}
+  hist.unshift(e);if(hist.length>1000)hist.length=1000;
+  lsSet(KEY_H,hist);renderHist();
+  if(rt){setTimeout(function(){rtPartDone(e,!!done)},600);return}
+  if(hist.length>=900)setTimeout(showLim,600);else setTimeout(showExp,600);
+}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&MQ.on){wlOn();mqTick()}});
+/* elección Kettlebell / Máquinas */
+$('fcHome').innerHTML=HOUSE_SVG;$('mqHome').innerHTML=HOUSE_SVG;$('rcHome').innerHTML=HOUSE_SVG;
+function fcOpen(rt){fcRt=!!rt;ensureAudio();$('fcScr').hidden=false;$('fcBack').hidden=!rt;$('fcTtl').textContent=rt?'Rutina completa · Fuerza':'Fuerza'}
+$('fcHome').onclick=function(){$('fcScr').hidden=true;if(fcRt)cfNormal()};
+$('fcBack').onclick=function(){cfShow(CF.first==='f'?'menu':'c')};
+$('fcK').onclick=function(){var b=this;hmGo(b,function(){$('fcScr').hidden=true;if(fcRt){CF.fm='k';cfShow('f')}else homeHide()})};
+$('fcM').onclick=function(){var b=this;hmGo(b,function(){$('fcScr').hidden=true;if(fcRt){CF.fm='m';cfShow('f')}else mqOpen(false)})};
+/* resumen de la rutina completa */
+function rcShow(){
+  closeP('frzPanel');closeP('runMenu');closeP('rtMenu');
+  var m=CF.fm==='m',kb=!m,h='',n=0,tot=0,unk=false;
+  var cd=(rMode==='t'?'Temporizador '+rMin+' min':'Cronómetro')+(rPrep?' · cuenta regresiva '+rPrep+' s':'');
+  function card(cls,t,d){n++;h+='<div class="rcp '+cls+'"><b>'+n+'</b><div><strong>'+t+'</strong><small>'+d+'</small></div></div>'}
+  var fd=m?(MQC.r==='Otra'?'Máquinas':MQC.r)+' · '+MQC.m+' máquinas · '+MQC.s+' series × '+MQC.p+' repeticiones':cfg.S+' series × '+cfg.E+' ejercicios';
+  var ft=m?'Fuerza · Máquinas':'Fuerza · Kettlebell';
+  if(m)unk=true;else tot+=cfg.total;
+  if(rMode==='t')tot+=rMin*60+(rPrep||0);else unk=true;
+  if(CF.first==='f'){card(m?'m':'',ft,fd);card('','Cardio',cd)}else{card('','Cardio',cd);card(m?'m':'',ft,fd)}
+  $('rcList').innerHTML=h;
+  $('rcEst').hidden=unk;if(!unk)$('rcEst').textContent='Tiempo estimado: '+fmtDur(tot);
+  $('rcSum').hidden=false;
+}
+$('rcGo').onclick=function(){ensureAudio();rtGo()};
+$('rcBack').onclick=function(){$('rcSum').hidden=true;cfShow(CF.first==='f'?'c':'f')};
+$('rcHome').onclick=function(){$('rcSum').hidden=true;cfNormal()};
+
 var rReady=false;
 function rdPaint(){var t=rMode==='t';$('rdBig').textContent=t?fmtDur(rMin*60):'0:00';$('rdMode').textContent=t?'Temporizador':'Cronómetro';$('rdSub').textContent=(t?'Duración '+rMin+' min · ':'')+(rPrep?'Cuenta regresiva '+rPrep+' s':'Sin cuenta regresiva')}
 function rdOpen(){ensureAudio();cfNormal();rReady=true;rdPaint();$('runReady').hidden=false}
@@ -2896,7 +3189,7 @@ $('openHome').onclick=homeShow;
 $('frzClose').onclick=function(){cfNormal();closeP('frzPanel')};
 $('frzNext').onclick=function(){cfShow('c')};
 $('frzStart').onclick=rtBegin;
-$('frzBack').onclick=function(){cfShow(CF.first==='f'?'menu':'c')};
+$('frzBack').onclick=function(){if(CF.on){CF.fm=null;cfShow('f')}else cfShow(CF.first==='f'?'menu':'c')};
 $('rmBack').onclick=function(){cfShow(CF.first==='c'?'menu':'f')};
 function rGoIcon(t){$('rsGo').innerHTML=GOI[t];$('rsGo').setAttribute('aria-label',GOL[t])}
 /* v105: barra de la carrera -> cuadros por bloque (solo Temporizador); el Cronómetro conserva la barra fina */
@@ -3421,7 +3714,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 <script>
 (function(){
-  var APP_VERSION='v113';
+  var APP_VERSION='v114';
   var sp=document.getElementById('splash');
   if(!sp)return;
   document.getElementById('spVer').textContent=APP_VERSION;
