@@ -998,7 +998,7 @@ body.rwopen{overflow:hidden}
     <textarea id="evTxt" readonly rows="9" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;padding:8px"></textarea>
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 14px"><button type="button" id="evCopy" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Copiar</button><button type="button" id="evClr" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Borrar</button><small id="evMsg" class="xnote"></small></div>
   </details>
-  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 108</small>
+  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 109</small>
   </div></div>
 
   <div class="panel" id="histPanel" role="dialog" aria-label="Registro" hidden><div class="pin"><div class="phead"><h2>Registro</h2><div class="phb"><button type="button" class="hic" id="histClose" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button></div></div>
@@ -1883,7 +1883,24 @@ var MNAMES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','S
 function lsObj(k){var o=lsGet(k);return o&&typeof o==='object'?o:{}}
 function r1(x){return Math.round(x*10)/10}
 function sugM(y){var yo=lsObj('goalY')[y];if(yo&&yo.f>=0&&yo.c>=0&&yo.f+yo.c>0)return{f:r1(yo.f/12),c:r1(yo.c/12)};return{f:10,c:5}}
-function sugY(){return{f:120,c:60}}
+function sugY(y){
+  var d0={f:120,c:60,src:'def'};
+  try{
+    y=+y;if(!(y>=2027))return d0;
+    var n0=Math.round(Date.UTC(y,0,1)/864e5),lo=n0-365,first=null,sf=0,sc=0;
+    (hist||[]).forEach(function(e){var n=dayNum(new Date(e.ts).getTime());if(n===null||n>=n0||n<lo||!(e.dur>0))return;
+      if(first===null||n<first)first=n;if(e.t==='c')sc+=e.dur;else sf+=e.dur});
+    if(first===null)return d0;
+    var D=n0-first;if(D<30)return d0;
+    var off=0,i;for(i=first;i<n0;i++){if(TC.off[i])off++}
+    var free=D-off;if(free<=0)return d0;
+    var calc=function(sec){return Math.round(sec/3600/free*365*1.1/5)*5};
+    var f=calc(sf),c=calc(sc),pv=goalYOf(y-1);
+    if(pv){if(pv.f>0)f=Math.min(f,Math.round(pv.f*1.25));if(pv.c>0)c=Math.min(c,Math.round(pv.c*1.25))}
+    if(!(f+c>0))return d0;
+    return{f:f,c:c,src:'calc',days:D};
+  }catch(e){return d0}
+}
 function goalOf(k){
   var o=lsObj('goalMS')[k];
   if(o&&o.f>=0&&o.c>=0&&o.f+o.c>0)return{typed:true,f:o.f,c:o.c,t:o.f+o.c};
@@ -2233,8 +2250,8 @@ function goalTot(){var f=parseFloat(String($('goalF').value).replace(',','.')),c
 function goalOpen(type,key,mode,next){
   var cur,sug,title,sub,now=new Date();
   if(type==='y'){
-    cur=goalYOf(key);sug=sugY();title='Meta anual '+key;
-    sub=mode==='prompt'?'Te sugerimos estas horas. Puedes cambiarlas ahora o después.':'Cambia las horas de este año.';
+    cur=goalYOf(key);sug=sugY(key);title='Meta anual '+key;
+    sub=mode==='prompt'?(sug.src==='calc'?'Calculada con tus últimos '+sug.days+' días de registro (promedio por día, sin contar turnos) más un 10 %. Puedes cambiarla ahora o después.':'Te sugerimos estas horas. Puedes cambiarlas ahora o después.'):'Cambia las horas de este año.';
   }else{
     var G=goalOf(key),p=key.split('-');cur=G.typed?G:null;sug=sugM(p[0]);
     title=(mode==='prompt'?'Metas de '+MNAMES[+p[1]].toLowerCase():'Metas de '+MNAMES[+p[1]]+' '+p[0]);
@@ -2259,7 +2276,7 @@ $('goalOk').onclick=function(){
 };
 function curMK(){var n=new Date();return n.getFullYear()+'-'+n.getMonth()}
 function syncGoalSet(){
-  var n=new Date(),y=n.getFullYear(),k=curMK(),G=goalOf(k),sm=sugM(y),GY=goalYOf(y),sy=sugY();
+  var n=new Date(),y=n.getFullYear(),k=curMK(),G=goalOf(k),sm=sugM(y),GY=goalYOf(y),sy=sugY(y);
   $('gsF').value=G.typed?G.f:sm.f;$('gsC').value=G.typed?G.c:sm.c;
   $('gyF').value=GY?GY.f:sy.f;$('gyC').value=GY?GY.c:sy.c;
   $('gyRowF').hidden=$('gyRowC').hidden=y<2027;
@@ -3234,7 +3251,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 <script>
 (function(){
-  var APP_VERSION='v108';
+  var APP_VERSION='v109';
   var sp=document.getElementById('splash');
   if(!sp)return;
   document.getElementById('spVer').textContent=APP_VERSION;
