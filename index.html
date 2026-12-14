@@ -820,6 +820,12 @@ body.rwopen{overflow:hidden}
 .lx .ic{width:26px;height:26px;color:#FF7A1A;flex:none}
 .pr{height:7px;border-radius:4px;background:var(--line);margin:8px 0 6px;overflow:hidden}
 .pr i{display:block;height:100%;background:#FF7A1A;border-radius:4px}
+
+/* v110 importar turnos que chocan */
+#impClash .icl{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13px;background:var(--bg)}
+#impClash .icb{display:flex;gap:8px;margin-top:8px}
+#impClash .icb button{flex:1;min-height:36px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--fg);font:inherit;font-size:13px}
+#impClash .icb button.on{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
 </style>
 </head>
 <body>
@@ -998,7 +1004,7 @@ body.rwopen{overflow:hidden}
     <textarea id="evTxt" readonly rows="9" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;padding:8px"></textarea>
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 14px"><button type="button" id="evCopy" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Copiar</button><button type="button" id="evClr" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Borrar</button><small id="evMsg" class="xnote"></small></div>
   </details>
-  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 109</small>
+  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 110</small>
   </div></div>
 
   <div class="panel" id="histPanel" role="dialog" aria-label="Registro" hidden><div class="pin"><div class="phead"><h2>Registro</h2><div class="phb"><button type="button" class="hic" id="histClose" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button></div></div>
@@ -1027,9 +1033,10 @@ body.rwopen{overflow:hidden}
     </div>
     <div id="impBox" hidden>
       <p>Importar entrenamientos</p>
-      <small>Pega aquí el texto que copiaste con "Exportar" (sirve completo, con el resumen incluido). Se suman solo los nuevos; no se borra nada.</small>
+      <small>Pega aquí el texto que copiaste con "Exportar" (sirve completo, con el resumen incluido). Se suman solo los nuevos. Si un turno importado choca con uno tuyo, te pregunto si lo reemplazas; si no eliges, no se borra nada.</small>
       <textarea id="impTxt" aria-label="Texto a importar" placeholder="Pega aquí el texto exportado"></textarea>
       <div id="impInfo" role="status"></div>
+      <div id="impClash"></div>
       <div class="bx"><button type="button" id="impChk">Revisar</button><button type="button" id="impYes" hidden>Sí, importar</button><button type="button" id="impNo">Cancelar</button></div>
     </div>
     <div id="msg" role="status"></div>
@@ -1956,9 +1963,11 @@ function streakCalc(){
   var G=dayGroups(),set={};for(var k in G)set[k]=1;
   var days=Object.keys(set).map(Number).sort(function(a,b){return a-b});
   var today=dayNum(Date.now()),cur=0,best=0,run=0,prev=null;
-  days.forEach(function(n){run=(prev!==null&&n===prev+1)?run+1:1;if(run>best)best=run;prev=n});
-  var st=set[today]?today:(set[today-1]?today-1:null);
-  if(st!==null){var q=st;while(set[q]){cur++;q--}}
+  var br=function(a,b){for(var k=a+1;k<b;k++){if(!TC.off[k])return false}return true};
+  days.forEach(function(n){run=(prev!==null&&(n===prev+1||br(prev,n)))?run+1:1;if(run>best)best=run;prev=n});
+  var st=set[today]?today:null;
+  if(st===null){var q0=today-1;while(!set[q0]&&TC.off[q0]&&today-q0<900)q0--;if(set[q0])st=q0}
+  if(st!==null){var q=st;while((set[q]||TC.off[q])&&st-q<900){if(set[q])cur++;q--}}
   return{G:G,set:set,today:today,cur:cur,best:best,st:st};
 }
 var wkF={f:0,c:0};
@@ -2000,7 +2009,7 @@ function sumOpen(kind){
     title='Racha actual';
     if(C.st===null||C.cur===0){h='<section class="card"><div class="sm-no">No tienes una racha activa. Entrena hoy para empezar una.</div></section>'}
     else{
-      var list=[],dl=[];for(var q=C.st;C.set[q];q--){dl.push(q);list=list.concat(C.G[q])}
+      var list=[],dl=[];for(var q=C.st;(C.set[q]||isOff(q))&&C.st-q<900;q--){if(C.set[q]){dl.push(q);list=list.concat(C.G[q])}}
       var a=dl[dl.length-1],b=dl[0];
       h='<section class="card"><div class="sm-h">'+C.cur+(C.cur===1?' día seguido':' días seguidos')+'</div><div class="sm-no">Del '+dnLabel(a)+' al '+dnLabel(b)+'</div></section>'+sumTotals(list);
       dl.forEach(function(n){h+=sumDay(n,C.G[n])});
@@ -2427,9 +2436,9 @@ $('openCfg').onclick=function(){openP('cfgPanel')};
 $('openHist').onclick=function(){fltY={};fltM={};try{renderHist()}catch(e){}openP('histPanel')};
 $('cfgClose').onclick=function(){closeP('cfgPanel')};
 $('histClose').onclick=function(){closeP('histPanel')};
-var impPend=null,impPendT=[],impPendM=[],EXP_TAG='ENTRENO1:';
+var impPend=null,impPendT=[],impPendM=[],impClash=[],EXP_TAG='ENTRENO1:';
 function metasLine(){var m=lsObj('goalMS'),y=lsObj('goalY');if(!Object.keys(m).length&&!Object.keys(y).length)return '';return 'METAS1:'+JSON.stringify({m:m,y:y})+'\n'}
-function impReset(){impPend=null;impPendT=[];impPendM=[];$('impBox').hidden=true;$('impTxt').value='';$('impInfo').textContent='';$('impYes').hidden=true}
+function impReset(){impPend=null;impPendT=[];impPendM=[];impClash=[];$('impClash').innerHTML='';$('impBox').hidden=true;$('impTxt').value='';$('impInfo').textContent='';$('impYes').hidden=true}
 function buildExport(){
   var MN2=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
   var srt=hist.slice().sort(function(a,b){return (b.ts>a.ts)-(b.ts<a.ts)}),grp={},ord=[],yrs={},yord=[];
@@ -2471,6 +2480,8 @@ $('hexp').onclick=function(){
 };
 $('himp').onclick=function(){impReset();$('impBox').hidden=false;$('delBox').hidden=true;$('impTxt').focus();try{$('impBox').scrollIntoView({block:'center'})}catch(e){}};
 $('impNo').onclick=impReset;
+$('impClash').addEventListener('click',function(e){var b=e.target.closest('button[data-rep]');if(!b)return;var row=b.closest('.icl'),c=impClash[+row.getAttribute('data-i')];if(!c)return;
+  c.rep=b.getAttribute('data-rep')==='1';row.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)})});
 $('impTxt').addEventListener('input',function(){impPend=null;$('impYes').hidden=true;$('impInfo').textContent=''});
 $('impChk').onclick=function(){
   impPend=null;$('impYes').hidden=true;
@@ -2492,11 +2503,20 @@ $('impChk').onclick=function(){
     good.push(c);if(!have[c.id]){have[c.id]=1;fresh++}
   });
   if(!good.length){info.textContent='No encontré entrenamientos válidos en ese texto.';return}
-  impPend=good;impPendT=[];impPendM=[];
+  impPend=good;impPendT=[];impPendM=[];impClash=[];$('impClash').innerHTML='';
   var ti=t.indexOf('TURNOS1:');
   if(ti>=0){try{var tl=t.indexOf('\n',ti),ts=t.slice(t.indexOf('[',ti),tl<0?undefined:tl),ta=JSON.parse(ts);
     var occ=TC.list.slice();
-    ta.forEach(function(x){var a=dnStr(x&&x.from),b=dnStr(x&&x.to);if(a===null||b===null||b<a)return;var clash=false;occ.forEach(function(o){if(a<=o.b&&b>=o.a)clash=true});if(clash)return;var n={id:Date.now()+impPendT.length,from:x.from,to:x.to,gym:!!x.gym,a:a,b:b};impPendT.push(n);occ.push(n)})}catch(e){impPendT=[]}}
+    ta.forEach(function(x){var a=dnStr(x&&x.from),b=dnStr(x&&x.to);if(a===null||b===null||b<a)return;
+      var n={id:Date.now()+impPendT.length+impClash.length,from:x.from,to:x.to,gym:!!x.gym,a:a,b:b};
+      var ex=TC.list.filter(function(o){return a<=o.b&&b>=o.a});
+      if(ex.length===1&&ex[0].a===a&&ex[0].b===b&&!!ex[0].gym===n.gym)return;
+      if(ex.length){impClash.push({n:n,ex:ex,rep:false});return}
+      var cl=false;occ.forEach(function(o){if(a<=o.b&&b>=o.a)cl=true});if(cl)return;
+      impPendT.push(n);occ.push(n)})}catch(e){impPendT=[];impClash=[];}}
+  if(impClash.length){var ch='',tt=function(o){return fmtD(o.from)+' – '+fmtD(o.to)+' ('+(o.gym?'con gimnasio':'sin gimnasio')+')'};
+    impClash.forEach(function(c,i){ch+='<div class="icl" data-i="'+i+'"><div>Importado: <b>'+tt(c.n)+'</b><br>Ya tienes: '+c.ex.map(tt).join(' y ')+'</div><div class="icb"><button type="button" class="on" data-rep="0">Dejar el mío</button><button type="button" data-rep="1">Reemplazar</button></div></div>'});
+    $('impClash').innerHTML=ch}
   var mi=t.indexOf('METAS1:');
   if(mi>=0){try{var ml=t.indexOf('\n',mi),mo=JSON.parse(t.slice(mi+7,ml<0?undefined:ml)),G1=lsObj('goalMS'),G2=lsObj('goalY');
     var okG=function(o){return o&&typeof o==='object'&&isFinite(o.f)&&isFinite(o.c)&&o.f>=0&&o.c>=0&&o.f+o.c>0&&o.f<=1000&&o.c<=1000};
@@ -2505,7 +2525,8 @@ $('impChk').onclick=function(){
   }catch(e){}}
   info.textContent='Encontré '+good.length+(good.length===1?' entrenamiento':' entrenamientos')+(bad?' ('+bad+' dañados se ignoran)':'')+': '+fresh+(fresh===1?' nuevo':' nuevos')+', '+(good.length-fresh)+' que ya tienes.'+(impPendT.length?' Turnos nuevos: '+impPendT.length+'.':'')+((fresh||impPendT.length)?'':' No hay nada que agregar.');
   if(impPendM.length)info.textContent+=' Metas nuevas: '+impPendM.length+'.';
-  $('impYes').hidden=!(fresh||impPendT.length||impPendM.length);
+  if(impClash.length)info.textContent+=' Turnos que chocan con los tuyos: '+impClash.length+' (elige qué hacer con cada uno).';
+  $('impYes').hidden=!(fresh||impPendT.length||impPendM.length||impClash.length);
 };
 $('impYes').onclick=function(){
   if(!impPend)return;
@@ -2513,12 +2534,16 @@ $('impYes').onclick=function(){
   var add=0,addT=0;
   impPend.forEach(function(c){if(!have[c.id]){have[c.id]=1;hist.push(c);add++}});
   if(impPendT.length){var L=TC.list.slice();impPendT.forEach(function(n){var clash=false;L.forEach(function(o){if(n.a<=o.b&&n.b>=o.a)clash=true});if(!clash){L.push(n);addT++}});if(addT)tuSave(L)}
+  var repT=0;
+  impClash.forEach(function(c){if(!c.rep)return;var ids={};c.ex.forEach(function(o){ids[String(o.id)]=1});
+    var L=TC.list.filter(function(o){return !ids[String(o.id)]}),cl=false;L.forEach(function(o){if(c.n.a<=o.b&&c.n.b>=o.a)cl=true});
+    if(!cl){L.push(c.n);tuSave(L);repT++}});
   var addM=0;
   impPendM.forEach(function(g){var o=lsObj(g[0]),c=o[g[1]];if(!(c&&c.f>=0&&c.c>=0&&c.f+c.c>0)){o[g[1]]=g[2];lsSet(g[0],o);addM++}});
   hist.sort(function(a,b){return b.id-a.id});
   if(hist.length>1000)hist=hist.slice(0,1000);
   lsSet(KEY_H,hist);renderHist();impReset();
-  $('msg').textContent='Se agregaron '+add+(add===1?' entrenamiento':' entrenamientos')+(addT?' y '+addT+(addT===1?' turno.':' turnos.'):'.')+(addM?' Además '+addM+(addM===1?' meta nueva.':' metas nuevas.'):'');
+  $('msg').textContent='Se agregaron '+add+(add===1?' entrenamiento':' entrenamientos')+(addT?' y '+addT+(addT===1?' turno.':' turnos.'):'.')+(repT?' Reemplazaste '+repT+(repT===1?' turno.':' turnos.'):'')+(addM?' Además '+addM+(addM===1?' meta nueva.':' metas nuevas.'):'');
 };
 /* ===== Pausa visible (pesas) ===== */
 var pzStart=0,pzT=0,pzLast=-1;
@@ -3092,7 +3117,7 @@ function rwFxHtml(s){ if(rwReduced()) return '';
   return h+'</div>'; }
 
 /* ===== v104 Rewind "Tu año en Kettlebell Training" (pantalla completa, música 8-bit generada, 31 dic - 1 ene) ===== */
-var RW_PREVIEW=true; /* true = fila de prueba en Ajustes; false = solo la ventana 31 dic - 1 ene */
+var RW_PREVIEW=false; /* true = fila de prueba en Ajustes; false = solo la ventana 31 dic - 1 ene */
 var K_RWSEEN='tempEntreno.rwSeen';
 function rwNow(){return new Date()}
 function rwInWindow(){var n=rwNow(),m=n.getMonth(),d=n.getDate();return (m===11&&d===31)||(m===0&&d===1)}
@@ -3251,7 +3276,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 <script>
 (function(){
-  var APP_VERSION='v109';
+  var APP_VERSION='v110';
   var sp=document.getElementById('splash');
   if(!sp)return;
   document.getElementById('spVer').textContent=APP_VERSION;
