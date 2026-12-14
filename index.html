@@ -648,6 +648,24 @@ html.rtm #clock b{font-size:clamp(20px,3.4vh,28px)}
 #turnoBox .gb button{flex:1;height:56px;border-radius:16px;font-size:20px;font-weight:600;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
 #turnoBox .gb button.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 #turnoBox .gb button.dng{color:#ff1744}
+#regBox{position:fixed;inset:0;z-index:236;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72)}
+#regBox[hidden]{display:none!important}
+#regBox .gc{width:min(94vw,420px);background:var(--surface);border:3px solid var(--accent);border-radius:24px;padding:22px 18px;text-align:center;box-sizing:border-box}
+#regBox p{margin:0 0 10px;font-weight:700;font-size:clamp(22px,5.5vw,30px)}
+#regBox label{display:block;font-size:15px;color:var(--muted);text-align:left;margin-bottom:10px}
+#regBox input[type=date]{display:block;width:100%;box-sizing:border-box;height:52px;font-size:18px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--fg);margin-top:4px;padding:0 10px}
+#regBox .tt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 12px}
+#regBox .tt button{height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font-size:clamp(13px,3.7vw,16px);font-weight:600;padding:0 4px}
+#regBox .tt button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#regBox .ge{font-size:14px;color:#ff1744;margin-bottom:8px}
+#regBox .gb{display:flex;gap:10px}
+#regBox .gb button{flex:1;height:56px;border-radius:16px;font-size:20px;font-weight:600;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
+#regBox .gb button.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#regBox .gb button.dng{color:#ff1744}
+#regBox select{display:block;width:100%;box-sizing:border-box;height:52px;font-size:clamp(14px,4vw,18px);border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--fg);margin-top:4px;padding:0 10px}
+#regBox .pv{font-size:14px;color:var(--fg);text-align:left;margin:4px 0 12px;line-height:1.55}
+#regBox .ge{text-align:left}
+.tumore{display:block;width:100%;text-align:left;background:none;border:0;color:var(--muted);font-size:13px;padding:2px 2px 10px;text-decoration:underline}
 .medal{vertical-align:-7px;margin-left:6px}
 .gset{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 .gset .row input{flex:0 0 90px;height:36px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);padding:0 8px;text-align:center}
@@ -927,7 +945,7 @@ body.rwopen{overflow:hidden}
     <section class="card" aria-label="Turnos">
       <small style="display:block;color:var(--muted);margin:0 0 10px">Fechas en las que no puedes entrenar. Ajustan las metas y no cortan la racha. «Solo cardio»: puedes trotar, así que baja solo la meta de fuerza.</small>
       <div id="tuList"></div>
-      <button type="button" class="tubtn" id="tuAdd">Agregar turno</button>
+      <button type="button" class="tubtn" id="tuAdd">Agregar turno suelto</button><button type="button" class="tubtn" id="rgNew" style="margin-left:8px">Crear régimen</button><button type="button" class="tubtn" id="rgChg" style="margin-left:8px">Cambiar régimen</button>
     </section>
   </div></div>
   <div id="turnoBox" role="dialog" aria-modal="true" aria-labelledby="tuTitle" hidden><div class="gc"><p id="tuTitle">Turno</p>
@@ -935,6 +953,16 @@ body.rwopen{overflow:hidden}
     <div class="tt"><button type="button" id="tuNoGym" class="on">Sin gimnasio</button><button type="button" id="tuCar">Solo cardio</button><button type="button" id="tuGym">Con gimnasio</button></div>
     <div id="tuErr" class="ge" role="alert"></div>
     <div class="gb"><button type="button" id="tuNo">Cancelar</button><button type="button" id="tuDel" class="dng" hidden>Borrar</button><button type="button" id="tuOk" class="pri">Guardar</button></div></div></div>
+  <div id="regBox" role="dialog" aria-modal="true" aria-labelledby="rgTitle" hidden><div class="gc"><p id="rgTitle">Crear régimen</p>
+    <label><span id="rgSelT">Régimen</span><select id="rgSel"><option value="7">7x7 · 7 de trabajo, 7 de descanso</option><option value="10">10x10 · 10 de trabajo, 10 de descanso</option><option value="14">14x14 · 14 de trabajo, 14 de descanso</option></select></label>
+    <label><span id="rgFromT">Primer día de trabajo</span><input type="date" id="rgFrom"></label>
+    <label id="rgMonL"><span>Cargar</span><select id="rgMon"><option value="3">3 meses</option><option value="6" selected>6 meses</option><option value="12">12 meses</option></select></label>
+    <label style="margin-bottom:0">Durante el turno</label>
+    <div class="tt"><button type="button" id="rgN" class="on">Sin gimnasio</button><button type="button" id="rgC">Solo cardio</button><button type="button" id="rgG">Con gimnasio</button></div>
+    <div class="pv" id="rgPv"></div>
+    <div id="rgErr" class="ge" role="alert"></div>
+    <div class="gb" id="rgBtns"><button type="button" id="rgNo">Cancelar</button><button type="button" id="rgOk" class="pri">Crear</button></div>
+    <div class="gb" id="rgAsk" hidden><button type="button" id="rgKeep">Dejar los míos</button><button type="button" id="rgRep" class="pri">Reemplazar</button></div></div></div>
   <div id="limBox" role="alertdialog" aria-modal="true" aria-labelledby="limTitle" hidden><div id="limCard"><p id="limTitle"></p><small id="limTxt"></small><small id="limWait" hidden></small><div class="lb"><button type="button" id="limExp" class="pri">Exportar ahora</button><button type="button" id="limOk">Entendido</button></div></div></div>
 
   <div id="rstBox" role="alertdialog" aria-modal="true" aria-labelledby="rstTitle" hidden>
@@ -1004,7 +1032,7 @@ body.rwopen{overflow:hidden}
     <textarea id="evTxt" readonly rows="9" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;padding:8px"></textarea>
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 14px"><button type="button" id="evCopy" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Copiar</button><button type="button" id="evClr" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Borrar</button><small id="evMsg" class="xnote"></small></div>
   </details>
-  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 111</small>
+  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 112</small>
   </div></div>
 
   <div class="panel" id="histPanel" role="dialog" aria-label="Registro" hidden><div class="pin"><div class="phead"><h2>Registro</h2><div class="phb"><button type="button" class="hic" id="histClose" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button></div></div>
@@ -1931,7 +1959,7 @@ var TC={list:[],off:{},gym:{},car:{}};
 function dnStr(t){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(t||'');return m?Math.round(Date.UTC(+m[1],+m[2]-1,+m[3])/864e5):null}
 function getTurnos(){
   var a=lsGet('turnos');if(!Array.isArray(a))return[];
-  var L=[];a.forEach(function(t){if(!t||typeof t!=='object')return;var x=dnStr(t.from),y=dnStr(t.to);if(x===null||y===null||y<x)return;L.push({id:t.id,from:t.from,to:t.to,a:x,b:y,gym:!!t.gym,car:!t.gym&&!!t.car})});
+  var L=[];a.forEach(function(t){if(!t||typeof t!=='object')return;var x=dnStr(t.from),y=dnStr(t.to);if(x===null||y===null||y<x)return;L.push({id:t.id,from:t.from,to:t.to,a:x,b:y,gym:!!t.gym,car:!t.gym&&!!t.car,rg:(typeof t.rg==='string'&&/^\d{1,2}x\d{1,2}$/.test(t.rg))?t.rg:''})});
   L.sort(function(p,q){return p.a-q.a});return L;
 }
 function tcBuild(){var L=getTurnos(),off={},gym={},car={};L.forEach(function(t){for(var d=t.a;d<=t.b&&d-t.a<800;d++){(t.gym?gym:t.car?car:off)[d]=1}});TC={list:L,off:off,gym:gym,car:car}}
@@ -2318,10 +2346,17 @@ function gsSave(type){
 syncGoalSet();
 var tuCtx=null,tuTy='n',tuDelArm=false;
 function tuTyName(o){return o.gym?'con gimnasio':o.car?'solo cardio':'sin gimnasio'}
+var tuAll=false;
 function tuRender(){
   var L=TC.list,h='';
   if(!L.length)h='<small style="display:block;color:var(--muted);margin-bottom:8px">Sin turnos cargados.</small>';
-  L.forEach(function(t){h+='<button type="button" class="tuit" data-tu="'+t.id+'">'+fmtD(t.from)+' – '+fmtD(t.to)+' · '+(t.gym?'Con gimnasio':t.car?'Solo cardio':'Sin gimnasio')+'</button>'});
+  var G={},go=[];L.forEach(function(t){if(t.rg){if(!G[t.rg]){G[t.rg]={n:0,f:t.from};go.push(t.rg)}G[t.rg].n++}});
+  go.forEach(function(k){h+='<div style="font-size:12px;color:var(--muted);margin:2px 0 6px">Régimen '+k+' · '+G[k].n+' turno'+(G[k].n===1?'':'s')+' desde el '+fmtD(G[k].f)+'</div>'});
+  var show=L,hid=0;
+  if(L.length>6&&!tuAll){var td=tuIso(new Date()),up=L.filter(function(t){return t.to>=td});show=up.length?up.slice(0,6):L.slice(-6);hid=L.length-show.length}
+  show.forEach(function(t){h+='<button type="button" class="tuit" data-tu="'+t.id+'">'+fmtD(t.from)+' – '+fmtD(t.to)+' · '+(t.gym?'Con gimnasio':t.car?'Solo cardio':'Sin gimnasio')+'</button>'});
+  if(hid)h+='<button type="button" class="tumore" id="tuMore">… y '+hid+' turno'+(hid===1?'':'s')+' más · Ver todos</button>';
+  else if(L.length>6&&tuAll)h+='<button type="button" class="tumore" id="tuMore">Ver menos</button>';
   $('tuList').innerHTML=h;
 }
 function tuSetType(ty){tuTy=ty;$('tuGym').classList.toggle('on',ty==='g');$('tuCar').classList.toggle('on',ty==='c');$('tuNoGym').classList.toggle('on',ty==='n')}
@@ -2334,9 +2369,9 @@ function tuOpen(id){
   $('tuFrom').value=t?t.from:today;$('tuTo').value=t?t.to:today;tuSetType(t?(t.gym?'g':t.car?'c':'n'):'n');
   $('tuErr').textContent='';$('tuDel').hidden=!t;$('tuDel').textContent='Borrar';$('turnoBox').hidden=false;
 }
-function tuSave(list){lsSet('turnos',list.map(function(t){var r={id:t.id,from:t.from,to:t.to,gym:!!t.gym};if(t.car&&!t.gym)r.car=true;return r}));tcBuild();tuRender();try{renderHist()}catch(e){}}
+function tuSave(list){lsSet('turnos',list.map(function(t){var r={id:t.id,from:t.from,to:t.to,gym:!!t.gym};if(t.car&&!t.gym)r.car=true;if(t.rg)r.rg=t.rg;return r}));tcBuild();tuRender();try{renderHist()}catch(e){}}
 $('tuAdd').onclick=function(){tuOpen(null)};
-$('tuList').addEventListener('click',function(e){var b=e.target.closest('[data-tu]');if(b)tuOpen(b.getAttribute('data-tu'))});
+$('tuList').addEventListener('click',function(e){if(e.target.closest('#tuMore')){tuAll=!tuAll;tuRender();return}var b=e.target.closest('[data-tu]');if(b)tuOpen(b.getAttribute('data-tu'))});
 $('tuGym').onclick=function(){tuSetType('g')};$('tuCar').onclick=function(){tuSetType('c')};$('tuNoGym').onclick=function(){tuSetType('n')};
 $('tuNo').onclick=function(){$('turnoBox').hidden=true;tuCtx=null};
 $('tuDel').onclick=function(){
@@ -2352,11 +2387,89 @@ $('tuOk').onclick=function(){
   if(b-a>365){err.textContent='Un turno no puede durar más de un año.';return}
   var bad=false;TC.list.forEach(function(x){if(String(x.id)!==String(tuCtx.id)&&a<=x.b&&b>=x.a)bad=true});
   if(bad){err.textContent='Se superpone con otro turno. Cambia las fechas.';return}
+  var old=null;TC.list.forEach(function(x){if(String(x.id)===String(tuCtx.id))old=x});
   var L=TC.list.filter(function(x){return String(x.id)!==String(tuCtx.id)});
-  L.push({id:tuCtx.id||(Date.now()),from:f,to:t,gym:tuTy==='g',car:tuTy==='c'});
+  L.push({id:tuCtx.id||(Date.now()),from:f,to:t,gym:tuTy==='g',car:tuTy==='c',rg:old?old.rg:''});
   $('turnoBox').hidden=true;tuCtx=null;tuSave(L);
 };
 tcBuild();tuRender();
+var rgMode='new',rgTy='n',rgAskd=false,RGM=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function rgP(iso){return /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'')}
+function rgShort(iso){var x=rgP(iso);return x?(+x[3])+' '+RGM[+x[2]-1]:''}
+function rgAdd(iso,n){var x=rgP(iso);return tuIso(new Date(+x[1],+x[2]-1,+x[3]+n))}
+function rgEndMonth(iso,m){var x=rgP(iso);return tuIso(new Date(+x[1],+x[2]-1+m,0))}
+function rgGen(w,st,lim){var o=[],s=st,l=dnStr(lim);while(dnStr(s)<=l&&o.length<60){o.push({from:s,to:rgAdd(s,w-1)});s=rgAdd(s,2*w)}return o}
+function rgSetTy(ty){rgTy=ty;$('rgG').classList.toggle('on',ty==='g');$('rgC').classList.toggle('on',ty==='c');$('rgN').classList.toggle('on',ty==='n')}
+function rgCalc(){
+  var from=$('rgFrom').value,w=+$('rgSel').value,P={err:'',create:[],clash:[],ident:0,del:[],trim:[],skip:0,w:w,from:from};
+  if(dnStr(from)===null){P.err=rgMode==='new'?'Elige el primer día de trabajo.':'Elige desde qué fecha cambia.';return P}
+  var gym=rgTy==='g',car=rgTy==='c',lim;
+  if(rgMode==='new'){
+    lim=rgEndMonth(from,+$('rgMon').value);P.lim=lim;P.gen=rgGen(w,from,lim);
+    P.gen.forEach(function(g){var a=dnStr(g.from),b=dnStr(g.to),ex=TC.list.filter(function(o){return a<=o.b&&b>=o.a});
+      if(ex.length===1&&ex[0].a===a&&ex[0].b===b&&!!ex[0].gym===gym&&!!ex[0].car===car){P.ident++;return}
+      if(ex.length)P.clash.push({g:g,ex:ex});else P.create.push(g)});
+  }else{
+    var reg=TC.list.filter(function(t){return t.rg}),d=dnStr(from);
+    if(!reg.length){P.err='Todavía no hay turnos de régimen. Usa «Crear régimen».';return P}
+    P.del=reg.filter(function(t){return t.a>=d});P.trim=reg.filter(function(t){return t.a<d&&t.b>=d});
+    if(!P.del.length&&!P.trim.length){P.err='No hay turnos de régimen desde esa fecha.';return P}
+    var mx=null;P.del.concat(P.trim).forEach(function(t){if(!mx||t.b>mx.b)mx=t});lim=mx.to;P.lim=lim;
+    var keep=TC.list.filter(function(t){return !P.del.some(function(x){return x.id===t.id})}).map(function(t){return{a:t.a,b:P.trim.some(function(x){return x.id===t.id})?d-1:t.b}});
+    P.gen=rgGen(w,from,lim);
+    P.gen.forEach(function(g){var a=dnStr(g.from),b=dnStr(g.to);if(keep.some(function(o){return a<=o.b&&b>=o.a}))P.skip++;else P.create.push(g)});
+  }
+  return P}
+function rgPreview(){
+  var P=rgCalc(),f=$('rgFrom').value;
+  if(rgMode==='new'){var M=$('rgMon').options;for(var i=0;i<M.length;i++){var m=+M[i].value;M[i].textContent=m+' meses'+(dnStr(f)!==null?' (hasta el '+rgShort(rgEndMonth(f,m))+')':'')}}
+  var pv=$('rgPv'),h='';
+  if(P.err){pv.textContent='';$('rgErr').textContent=P.err;$('rgOk').textContent=rgMode==='new'?'Crear':'Cambiar';return}
+  $('rgErr').textContent='';
+  var n=P.create.length+P.clash.length;
+  if(rgMode==='new'){
+    h=n?'Se crean <b>'+n+' turno'+(n===1?'':'s')+'</b> de '+P.w+' días:<br>'+P.gen.slice(0,3).map(function(g){return rgShort(g.from)+' – '+rgShort(g.to)}).join(' · ')+(P.gen.length>3?' · …':''):'';
+    if(P.clash.length)h+='<div style="color:#ffb300;font-size:13px;margin-top:6px">'+P.clash.length+' choca'+(P.clash.length===1?'':'n')+' con turnos tuyos ('+P.clash.slice(0,2).map(function(c){return rgShort(c.g.from)}).join(', ')+(P.clash.length>2?'…':'')+'). Te pregunto al guardar.</div>';
+    if(P.ident)h+='<div style="font-size:13px;color:var(--muted);margin-top:6px">'+P.ident+' ya existe'+(P.ident===1?'':'n')+' igual y se omite'+(P.ident===1?'':'n')+'.</div>';
+    $('rgOk').textContent='Crear '+n+' turno'+(n===1?'':'s');
+  }else{
+    var rs={};P.del.concat(P.trim).forEach(function(t){rs[t.rg]=1});
+    h='Se <b>borran '+P.del.length+' turno'+(P.del.length===1?'':'s')+'</b> '+Object.keys(rs).join(' y ')+' desde el '+rgShort(f)+' y se <b>crean '+P.create.length+' turno'+(P.create.length===1?'':'s')+'</b> '+P.w+'x'+P.w+' hasta el '+rgShort(P.lim)+'.';
+    if(P.trim.length)h+=' El turno en curso se acorta hasta el '+rgShort(rgAdd(f,-1))+'.';
+    if(P.skip)h+=' '+P.skip+' se omite'+(P.skip===1?'':'n')+' por chocar con turnos tuyos.';
+    h+=' Lo anterior a esa fecha y tus turnos sueltos no se tocan.';
+    $('rgOk').textContent='Cambiar';
+  }
+  pv.innerHTML=h}
+function rgOpen(mode){
+  rgMode=mode;rgAskd=false;var t=tuIso(new Date());
+  $('rgTitle').textContent=mode==='new'?'Crear régimen':'Cambiar régimen';
+  $('rgSelT').textContent=mode==='new'?'Régimen':'Nuevo régimen';
+  $('rgFromT').textContent=mode==='new'?'Primer día de trabajo':'Cambiar desde';
+  $('rgMonL').hidden=mode!=='new';$('rgFrom').value=t;$('rgSel').value='7';$('rgMon').value='6';
+  var ty='n';if(mode==='chg'){var r=TC.list.filter(function(x){return x.rg})[0];if(r)ty=r.gym?'g':r.car?'c':'n'}
+  rgSetTy(ty);$('rgBtns').hidden=false;$('rgAsk').hidden=true;$('regBox').hidden=false;rgPreview()}
+function rgApply(rep){
+  var P=rgCalc();if(P.err){$('rgErr').textContent=P.err;return}
+  var L=TC.list.slice(),tag=P.w+'x'+P.w,gym=rgTy==='g',car=rgTy==='c',add=P.create.slice();
+  if(rgMode==='new'){
+    if(rep){var ids={};P.clash.forEach(function(c){c.ex.forEach(function(o){ids[String(o.id)]=1});add.push(c.g)});L=L.filter(function(o){return !ids[String(o.id)]})}
+  }else{
+    var di={};P.del.forEach(function(o){di[String(o.id)]=1});var tr={};P.trim.forEach(function(o){tr[String(o.id)]=1});
+    L=L.filter(function(o){return !di[String(o.id)]}).map(function(o){return tr[String(o.id)]?{id:o.id,from:o.from,to:rgAdd(P.from,-1),gym:o.gym,car:o.car,rg:o.rg}:o});
+  }
+  var base=Date.now(),c=0;
+  add.forEach(function(g,i){var a=dnStr(g.from),b=dnStr(g.to),bad=false;L.forEach(function(o){var oa=o.a!==undefined?o.a:dnStr(o.from),ob=o.b!==undefined?o.b:dnStr(o.to);if(a<=ob&&b>=oa)bad=true});if(bad)return;L.push({id:base+i,from:g.from,to:g.to,gym:gym,car:car,rg:tag});c++});
+  $('regBox').hidden=true;tuSave(L)}
+$('rgNew').onclick=function(){rgOpen('new')};$('rgChg').onclick=function(){rgOpen('chg')};
+$('rgN').onclick=function(){rgSetTy('n');rgPreview()};$('rgC').onclick=function(){rgSetTy('c');rgPreview()};$('rgG').onclick=function(){rgSetTy('g');rgPreview()};
+['rgSel','rgFrom','rgMon'].forEach(function(i){$(i).addEventListener('change',function(){$('rgBtns').hidden=false;$('rgAsk').hidden=true;rgPreview()})});
+$('rgNo').onclick=function(){$('regBox').hidden=true};
+$('rgOk').onclick=function(){var P=rgCalc();if(P.err){$('rgErr').textContent=P.err;return}
+  if(!P.create.length&&!P.clash.length){$('rgErr').textContent='No hay turnos nuevos para crear.';return}
+  if(rgMode==='new'&&P.clash.length){$('rgErr').textContent=P.clash.length+' turno'+(P.clash.length===1?' choca':'s chocan')+' con los tuyos. ¿Qué hago?';$('rgBtns').hidden=true;$('rgAsk').hidden=false;return}
+  rgApply(false)};
+$('rgKeep').onclick=function(){rgApply(false)};$('rgRep').onclick=function(){rgApply(true)};
 function goalCheck(){
   var n=new Date(),y=n.getFullYear(),k=y+'-'+n.getMonth();
   var needY=y>=2027&&!goalYOf(y),needM=!lsObj('goalMS')[k];
@@ -2489,7 +2602,7 @@ function buildExport(){
     out.push('');
   });
   var readable=out.join('\n').replace(/\[/g,'(').replace(/\]/g,')').trim();
-  return readable+'\n\n----------------------------------------\nRESPALDO (no borres estas líneas: es lo que lee "Importar")\n'+(TC.list.length?'TURNOS1:'+JSON.stringify(TC.list.map(function(t){var r={from:t.from,to:t.to,gym:t.gym};if(t.car)r.car=true;return r}))+'\n':'')+metasLine()+EXP_TAG+JSON.stringify(hist);
+  return readable+'\n\n----------------------------------------\nRESPALDO (no borres estas líneas: es lo que lee "Importar")\n'+(TC.list.length?'TURNOS1:'+JSON.stringify(TC.list.map(function(t){var r={from:t.from,to:t.to,gym:t.gym};if(t.car)r.car=true;if(t.rg)r.rg=t.rg;return r}))+'\n':'')+metasLine()+EXP_TAG+JSON.stringify(hist);
 }
 $('hexp').onclick=function(){
   if(!hist.length){$('msg').textContent='No hay nada que exportar.';return}
@@ -2527,7 +2640,7 @@ $('impChk').onclick=function(){
   if(ti>=0){try{var tl=t.indexOf('\n',ti),ts=t.slice(t.indexOf('[',ti),tl<0?undefined:tl),ta=JSON.parse(ts);
     var occ=TC.list.slice();
     ta.forEach(function(x){var a=dnStr(x&&x.from),b=dnStr(x&&x.to);if(a===null||b===null||b<a)return;
-      var n={id:Date.now()+impPendT.length+impClash.length,from:x.from,to:x.to,gym:!!x.gym,car:!x.gym&&!!x.car,a:a,b:b};
+      var n={id:Date.now()+impPendT.length+impClash.length,from:x.from,to:x.to,gym:!!x.gym,car:!x.gym&&!!x.car,rg:(typeof x.rg==='string'&&/^\d{1,2}x\d{1,2}$/.test(x.rg))?x.rg:'',a:a,b:b};
       var ex=TC.list.filter(function(o){return a<=o.b&&b>=o.a});
       if(ex.length===1&&ex[0].a===a&&ex[0].b===b&&!!ex[0].gym===n.gym&&!!ex[0].car===n.car)return;
       if(ex.length){impClash.push({n:n,ex:ex,rep:false});return}
@@ -3295,7 +3408,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 <script>
 (function(){
-  var APP_VERSION='v111';
+  var APP_VERSION='v112';
   var sp=document.getElementById('splash');
   if(!sp)return;
   document.getElementById('spVer').textContent=APP_VERSION;
