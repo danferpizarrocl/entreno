@@ -198,7 +198,7 @@ html.run #disp{flex:0 1 auto}
 .fcbig{flex:1 1 0;min-height:0;border:2px solid #000;border-radius:24px;font-family:var(--font-display,inherit);font-weight:700;font-size:clamp(38px,min(11vw,8vh),96px);display:flex;align-items:center;justify-content:center;gap:.3em;color:#000;cursor:pointer;padding:0}
 .fcbig .hmmed svg{width:1.7em;height:1.7em}
 #fcK{background:none;border:0;border-radius:0}.fcrow{flex:1 1 0;min-height:0;display:flex;background:#39ff14;border:2px solid #000;border-radius:24px;overflow:hidden}#fcScr{gap:12px}#fcHome{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:92px;height:92px;border-radius:50%;background:#fff;border:2px solid #d8ddd5;color:#17201b;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}#fcHome svg{width:48px;height:48px}#fcM{background:#2B2B2B;color:#fff;border-color:#555}#fcM .hmmed{color:#fff}
-.fcbig.on{filter:brightness(.85)}
+#fcM.fl{background:#ff0a3c;color:#fff;border-color:#000}#fcM.fl .hmmed{color:#fff}.fcrow.fl{background:#ff0a3c}.fcrow.fl #fcK{color:#fff}#fcHome.fl{background:#ff0a3c;border-color:#ff0a3c;color:#fff}#rtMenu .rtbig.fl{background:#ff0a3c;color:#fff;border-color:#000}#rtMenu .rtbig.fl .hand{stroke:#ff0a3c}
 .mqv{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px}
 .mqlab{flex:none;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
 .mqchips{flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -915,7 +915,7 @@ body.rwopen{overflow:hidden}
   <div id="home" role="navigation" aria-label="Inicio">
   <button type="button" id="rwHome" hidden><span class="rwe" aria-hidden="true">🏆</span><span class="rwt"><span id="rwHomeT">Tu año en Kettlebell Training ya está listo</span><small>Disponible hasta el 1 de enero</small></span></button>
         <div id="hmBody">
-      <div class="hmbigs"><button type="button" class="hmb hmf" id="hmF"><span class="hmmed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><g transform="translate(4.8 4.8) scale(.6)" style="stroke-width:3.7"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></g></svg></span><span>Fuerza</span></button><button type="button" class="hmb hmc" id="hmC"><span class="hmmed"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9.5" y="1.5" width="5" height="2.6" rx="1" fill="currentColor"/><circle cx="12" cy="13.6" r="8.6" fill="currentColor"/><path d="M12 8.6v5.4l3.3 2" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Cardio</span></button></div>
+      <div class="hmbigs"><button type="button" class="hmb hmf" id="hmF"><span class="hmmed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#000"/><g transform="translate(4.2 4.2) scale(.65)" fill="#39ff14"><rect x="1" y="8" width="3.2" height="8" rx="1"/><rect x="4.6" y="5.5" width="3.6" height="13" rx="1"/><rect x="8.2" y="10.6" width="7.6" height="2.8"/><rect x="15.8" y="5.5" width="3.6" height="13" rx="1"/><rect x="19.8" y="8" width="3.2" height="8" rx="1"/></g></svg></span><span>Fuerza</span></button><button type="button" class="hmb hmc" id="hmC"><span class="hmmed"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9.5" y="1.5" width="5" height="2.6" rx="1" fill="currentColor"/><circle cx="12" cy="13.6" r="8.6" fill="currentColor"/><path d="M12 8.6v5.4l3.3 2" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Cardio</span></button></div>
       <div class="hmside"><button type="button" class="hmb hmr" id="hmR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/></svg><span>Rutina completa</span></button><button type="button" class="hmb hmh" id="hmH" aria-label="Registro de entrenamientos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="13" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7h4M3 12h4M3 17h4M10 8h6M10 12h6M10 16h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="hmsplit"><button type="button" class="hmb hmh hmt" id="hmT" aria-label="Turnos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.795 21h-6.795a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496v1.504l1 1"/></svg></button><button type="button" class="hmb hmg" id="hmCfg" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button></div></div>
     </div>
   </div>
@@ -1132,7 +1132,7 @@ body.rwopen{overflow:hidden}
     <textarea id="evTxt" readonly rows="9" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;padding:8px"></textarea>
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 14px"><button type="button" id="evCopy" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Copiar</button><button type="button" id="evClr" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Borrar</button><small id="evMsg" class="xnote"></small></div>
   </details>
-  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 116</small>
+  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 117</small>
   </div></div>
 
   <div class="panel" id="histPanel" role="dialog" aria-label="Registro" hidden><div class="pin"><div class="phead"><h2>Registro</h2><div class="phb"><button type="button" class="hic" id="histClose" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button></div></div>
@@ -2976,10 +2976,10 @@ function rtGo(){
   rtStart(f);
 }
 $('openRt').onclick=function(){ensureAudio();cfNormal();CF.first=rtOrd;rtBPaint();openP('rtMenu')};
-$('rtClose').onclick=function(){var b=this;b.classList.add('on');setTimeout(function(){b.classList.remove('on');cfNormal();closeP('rtMenu')},220)};
-function rtPick(w){CF.on=true;CF.fm=null;CF.first=w;rtOrd=w;rSave();rtBPaint();setTimeout(function(){if(CF.on&&CF.first===w)cfShow(w)},220)}
-$('rtBF').onclick=function(){rtPick('f')};
-$('rtBC').onclick=function(){rtPick('c')};
+$('rtClose').onclick=function(){var b=this;b.classList.add('on');setTimeout(function(){b.classList.remove('on');cfNormal();closeP('rtMenu')},1000)};
+function rtPick(w,d){CF.on=true;CF.fm=null;CF.first=w;rtOrd=w;rSave();rtBPaint();setTimeout(function(){if(CF.on&&CF.first===w)cfShow(w)},d==null?220:d)}
+$('rtBF').onclick=function(){selFlash(this,function(){rtPick('f',0)})};
+$('rtBC').onclick=function(){selFlash(this,function(){rtPick('c',0)})};
 $('openFrz').onclick=function(){cfNormal();openP('frzPanel')};
 function homeHide(){$('home').hidden=true}
 function homeShow(){$('home').hidden=false}
@@ -3147,9 +3147,10 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* elección Kettlebell / Máquinas */
 $('fcHome').innerHTML=HOUSE_SVG;$('mqHome').innerHTML=HOUSE_SVG;$('rcHome').innerHTML=HOUSE_SVG;
 function fcOpen(rt){fcRt=!!rt;ensureAudio();$('fcScr').hidden=false;}
-$('fcHome').onclick=function(){$('fcScr').hidden=true;if(fcRt)cfNormal()};
-$('fcK').onclick=function(){var b=this;hmGo(b,function(){$('fcScr').hidden=true;if(fcRt){CF.fm='k';cfShow('f')}else homeHide()})};
-$('fcM').onclick=function(){var b=this;hmGo(b,function(){$('fcScr').hidden=true;if(fcRt){CF.fm='m';cfShow('f')}else mqOpen(false)})};
+function selFlash(b,fn,box){if(b._fl)return;b._fl=1;var x=box||b;x.classList.add('fl');setTimeout(function(){x.classList.remove('fl');b._fl=0;fn()},1000)}
+$('fcHome').onclick=function(){selFlash(this,function(){$('fcScr').hidden=true;if(fcRt)cfNormal()})};
+$('fcK').onclick=function(){selFlash(this,function(){$('fcScr').hidden=true;if(fcRt){CF.fm='k';cfShow('f')}else homeHide()},document.querySelector('.fcrow'))};
+$('fcM').onclick=function(){selFlash(this,function(){$('fcScr').hidden=true;if(fcRt){CF.fm='m';cfShow('f')}else mqOpen(false)})};
 /* resumen de la rutina completa */
 function rcShow(){
   closeP('frzPanel');closeP('runMenu');closeP('rtMenu');
@@ -3712,7 +3713,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 <script>
 (function(){
-  var APP_VERSION='v116';
+  var APP_VERSION='v117';
   var sp=document.getElementById('splash');
   if(!sp)return;
   document.getElementById('spVer').textContent=APP_VERSION;
