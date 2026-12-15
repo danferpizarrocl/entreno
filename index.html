@@ -1150,7 +1150,7 @@ body.rwopen{overflow:hidden}
     <textarea id="evTxt" readonly rows="9" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;padding:8px"></textarea>
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 14px"><button type="button" id="evCopy" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Copiar</button><button type="button" id="evClr" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Borrar</button><small id="evMsg" class="xnote"></small></div>
   </details>
-  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 120</small>
+  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 121</small>
   </div></div>
 
   <div class="panel" id="histPanel" role="dialog" aria-label="Registro" hidden><div class="pin"><div class="phead"><h2>Registro</h2><div class="phb"><button type="button" class="hic" id="histClose" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button></div></div>
@@ -2996,8 +2996,8 @@ function rtGo(){
 $('openRt').onclick=function(){ensureAudio();cfNormal();CF.first=rtOrd;rtBPaint();openP('rtMenu')};
 $('rtClose').onclick=function(){var b=this;if(b._fl)return;b._fl=1;b.classList.add('on');setTimeout(function(){b.classList.remove('on');b._fl=0;cfNormal();closeP('rtMenu')},150)};
 function rtPick(w,d){CF.on=true;CF.fm=null;CF.first=w;rtOrd=w;rSave();rtBPaint();setTimeout(function(){if(CF.on&&CF.first===w)cfShow(w)},d==null?220:d)}
-$('rtBF').onclick=function(){selFlash(this,function(){rtPick('f',0)})};
-$('rtBC').onclick=function(){selFlash(this,function(){rtPick('c',0)})};
+$('rtBF').onclick=function(){selFlash(this,function(){rtPick('f',0)},null,150)};
+$('rtBC').onclick=function(){selFlash(this,function(){rtPick('c',0)},null,150)};
 $('openFrz').onclick=function(){cfNormal();openP('frzPanel')};
 function homeHide(){$('home').hidden=true}
 function homeShow(){$('home').hidden=false}
@@ -3200,8 +3200,8 @@ $('fcHome').innerHTML=HOUSE_SVG;$('mqHome').innerHTML=HOUSE_SVG;$('rcHome').inne
 function fcOpen(rt){fcRt=!!rt;ensureAudio();$('fcScr').hidden=false;}
 function selFlash(b,fn,box,ms){if(b._fl)return;b._fl=1;var x=box||b;x.classList.add('fl');setTimeout(function(){x.classList.remove('fl');b._fl=0;fn()},ms||1000)}
 $('fcHome').onclick=function(){selFlash(this,function(){$('fcScr').hidden=true;if(fcRt)cfNormal()},null,150)};
-$('fcK').onclick=function(){$('fcScr').hidden=true;if(fcRt){CF.fm='k';cfShow('f')}else homeHide()};
-$('fcM').onclick=function(){$('fcScr').hidden=true;if(fcRt){CF.fm='m';cfShow('f')}else mqOpen(false)};
+$('fcK').onclick=function(){selFlash(this,function(){$('fcScr').hidden=true;if(fcRt){CF.fm='k';cfShow('f')}else homeHide()},document.querySelector('.fcrow'),150)};
+$('fcM').onclick=function(){selFlash(this,function(){$('fcScr').hidden=true;if(fcRt){CF.fm='m';cfShow('f')}else mqOpen(false)},null,150)};
 /* resumen de la rutina completa */
 function rcShow(){
   closeP('frzPanel');closeP('runMenu');closeP('rtMenu');
@@ -3764,7 +3764,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 <script>
 (function(){
-  var APP_VERSION='v120';
+  var APP_VERSION='v121';
   var sp=document.getElementById('splash');
   if(!sp)return;
   document.getElementById('spVer').textContent=APP_VERSION;
