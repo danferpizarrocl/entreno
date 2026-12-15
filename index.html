@@ -197,7 +197,7 @@ html.run #disp{flex:0 1 auto}
 .mqask{flex:none;margin:0;text-align:center;font-size:18px;color:var(--muted)}
 .fcbig{flex:1 1 0;min-height:0;border:2px solid #000;border-radius:24px;font-family:var(--font-display,inherit);font-weight:700;font-size:clamp(38px,min(11vw,8vh),96px);display:flex;align-items:center;justify-content:center;gap:.3em;color:#000;cursor:pointer;padding:0}
 .fcbig .hmmed svg{width:1.7em;height:1.7em}
-#fcK{background:none;border:0;border-radius:0}.fcrow{flex:1 1 0;min-height:0;display:flex;background:#39ff14;border:2px solid #000;border-radius:24px;overflow:hidden}.fcstrip{flex:0 0 24%;display:flex;flex-direction:column;border-left:3px solid #000}.fcstrip button{flex:1 1 0;min-height:0;background:none;border:0;color:#000;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}.fcstrip button+button{border-top:3px solid #000}.fcstrip svg{width:44px;height:44px}#fcM{background:#2B2B2B;color:#fff;border-color:#555}#fcM .hmmed{color:#fff}
+#fcK{background:none;border:0;border-radius:0}.fcrow{flex:1 1 0;min-height:0;display:flex;background:#39ff14;border:2px solid #000;border-radius:24px;overflow:hidden}#fcScr{gap:12px}#fcHome{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:92px;height:92px;border-radius:50%;background:#fff;border:2px solid #d8ddd5;color:#17201b;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}#fcHome svg{width:48px;height:48px}#fcM{background:#2B2B2B;color:#fff;border-color:#555}#fcM .hmmed{color:#fff}
 .fcbig.on{filter:brightness(.85)}
 .mqv{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px}
 .mqlab{flex:none;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
@@ -1027,8 +1027,9 @@ body.rwopen{overflow:hidden}
     <div class="gb" id="rgAsk" hidden><button type="button" id="rgKeep">Dejar los míos</button><button type="button" id="rgRep" class="pri">Reemplazar</button></div></div></div>
 
   <div id="fcScr" hidden>
-    <div class="fcrow"><button type="button" class="fcbig" id="fcK"><span class="hmmed"><svg viewBox="1.6 1.6 20.8 20.8" aria-hidden="true"><circle cx="12" cy="15" r="7" fill="currentColor"/><path d="M7.4 9.6C6 5.2 8.2 2.8 12 2.8s6 2.4 4.6 6.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>Kettlebell</span></button><div class="fcstrip"><button type="button" id="fcHome" aria-label="Inicio"></button><button type="button" id="fcBack" aria-label="Volver" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button></div></div>
+    <div class="fcrow"><button type="button" class="fcbig" id="fcK"><span class="hmmed"><svg viewBox="1.6 1.6 20.8 20.8" aria-hidden="true"><circle cx="12" cy="15" r="7" fill="currentColor"/><path d="M7.4 9.6C6 5.2 8.2 2.8 12 2.8s6 2.4 4.6 6.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>Kettlebell</span></button></div>
     <button type="button" class="fcbig" id="fcM"><span class="hmmed"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="8" width="3.2" height="8" rx="1" fill="currentColor"/><rect x="4.6" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="8.2" y="10.6" width="7.6" height="2.8" fill="currentColor"/><rect x="15.8" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="19.8" y="8" width="3.2" height="8" rx="1" fill="currentColor"/></svg></span><span>Máquinas</span></button>
+    <button type="button" id="fcHome" aria-label="Inicio"></button>
   </div>
   <div id="mqScr" hidden>
     <div id="mqSet" class="mqv">
@@ -1131,7 +1132,7 @@ body.rwopen{overflow:hidden}
     <textarea id="evTxt" readonly rows="9" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;padding:8px"></textarea>
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 14px"><button type="button" id="evCopy" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Copiar</button><button type="button" id="evClr" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Borrar</button><small id="evMsg" class="xnote"></small></div>
   </details>
-  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 115</small>
+  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 116</small>
   </div></div>
 
   <div class="panel" id="histPanel" role="dialog" aria-label="Registro" hidden><div class="pin"><div class="phead"><h2>Registro</h2><div class="phb"><button type="button" class="hic" id="histClose" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button></div></div>
@@ -3145,9 +3146,8 @@ function mqFinish(done){
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&MQ.on){wlOn();mqTick()}});
 /* elección Kettlebell / Máquinas */
 $('fcHome').innerHTML=HOUSE_SVG;$('mqHome').innerHTML=HOUSE_SVG;$('rcHome').innerHTML=HOUSE_SVG;
-function fcOpen(rt){fcRt=!!rt;ensureAudio();$('fcScr').hidden=false;$('fcBack').hidden=!rt;}
+function fcOpen(rt){fcRt=!!rt;ensureAudio();$('fcScr').hidden=false;}
 $('fcHome').onclick=function(){$('fcScr').hidden=true;if(fcRt)cfNormal()};
-$('fcBack').onclick=function(){cfShow(CF.first==='f'?'menu':'c')};
 $('fcK').onclick=function(){var b=this;hmGo(b,function(){$('fcScr').hidden=true;if(fcRt){CF.fm='k';cfShow('f')}else homeHide()})};
 $('fcM').onclick=function(){var b=this;hmGo(b,function(){$('fcScr').hidden=true;if(fcRt){CF.fm='m';cfShow('f')}else mqOpen(false)})};
 /* resumen de la rutina completa */
@@ -3712,7 +3712,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 <script>
 (function(){
-  var APP_VERSION='v115';
+  var APP_VERSION='v116';
   var sp=document.getElementById('splash');
   if(!sp)return;
   document.getElementById('spVer').textContent=APP_VERSION;
