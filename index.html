@@ -215,31 +215,43 @@ html.run #disp{flex:0 1 auto}
 #mqNamesBox input{min-width:0;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--fg);font-size:16px}
 .mqgo{flex:0 0 auto;min-height:clamp(64px,11vh,110px);border:2px solid #000;border-radius:22px;background:#39ff14;color:#000;font-family:var(--font-display,inherit);font-weight:700;font-size:clamp(24px,7vw,40px);cursor:pointer}
 .mqsec{flex:none;min-height:48px;border:2px solid var(--line);border-radius:16px;background:var(--surface);color:var(--fg);font-size:17px;font-weight:600;cursor:pointer}
-#mqRun{border-radius:0}
-#mqRun[data-ph="rest"]{background:#FFD60A;color:#000;margin:-14px;padding:14px;--fg:#000;--muted:#333;--line:#00000055}
-#mqSes{flex:none;text-align:center;font-size:clamp(18px,5vw,26px);font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted)}
-.mqmid{flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
-#mqBigN,#mqAskN,#mqRestN{font-family:var(--font-display,inherit);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;font-size:clamp(90px,min(34vw,26vh),300px)}
-.mqcap{font-size:clamp(16px,4.6vw,26px);font-weight:700;letter-spacing:.1em;color:var(--muted)}
-.mqpair{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mqbox{border:2px solid var(--line);background:var(--surface);border-radius:18px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;color:var(--fg)}
-.mqbox small{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
-.mqbox b{font-size:clamp(22px,6vw,34px)}
-.mqbox i{font-style:normal;font-size:13px;color:var(--muted);min-height:1.2em}
-.mqpm{display:flex;gap:8px}
-.mqpm button{width:44px;height:36px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font-size:22px;font-weight:700;cursor:pointer;padding:0}
-.mqdone{flex:0 0 auto;min-height:clamp(84px,17vh,150px);border:2px solid #000;border-radius:24px;background:#39ff14;color:#000;font-family:var(--font-display,inherit);font-weight:800;font-size:clamp(28px,8vw,48px);cursor:pointer}
-.mqctl{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.mqctl button,#mqEnd{position:relative;overflow:hidden;min-height:clamp(52px,8vh,76px);border:2px solid var(--line);border-radius:16px;background:var(--surface);color:var(--fg);font-size:clamp(15px,4vw,20px);font-weight:700;cursor:pointer;padding:0 4px}
-.mqctl button:disabled{opacity:.35}
-.mqctl small,#mqEnd small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
-#mqEnd{min-height:48px;padding:0 14px}
-.hl::after{content:"";position:absolute;left:0;top:0;bottom:0;background:rgba(255,45,45,.35);animation:mqhl .9s linear forwards}
-@keyframes mqhl{from{width:0}to{width:100%}}
-.mqask2{display:flex;align-items:center;justify-content:center;gap:14px}
-.mqask2 button{width:clamp(76px,22vw,130px);height:clamp(76px,22vw,130px);border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--fg);font-size:44px;font-weight:700;cursor:pointer;padding:0}
-#mqRestNx{font-size:clamp(18px,5vw,28px);font-weight:700}
-#mqPz{font-weight:800;font-size:clamp(18px,5vw,28px);color:#ff9100}
+#mqRun{gap:10px}
+#mqPanel{flex:1 1 0;min-height:0;position:relative;background:var(--red-bg);color:var(--red-fg);border-radius:14px;padding:clamp(10px,2.4vh,30px) 22px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden}
+#mqRun[data-ph="rest"] #mqPanel{background:var(--yel-bg);color:var(--yel-fg)}
+#mqPhase{font-family:var(--font-display);font-weight:600;font-size:clamp(18px,min(7vw,3.4vh),43px);letter-spacing:.08em;text-transform:uppercase}
+#mqBigN{font-family:var(--font-display);font-weight:600;font-size:clamp(64px,min(32vw,14vh),230px);line-height:1;font-variant-numeric:tabular-nums}
+#mqBigN small{font-size:.26em;letter-spacing:.04em}
+#mqPanel .ln{font-size:clamp(22px,min(9.5vw,4.6vh),80px)}
+#mqLines{display:flex;flex-direction:column;gap:6px;margin:4px 0}
+#mqSes{font-family:var(--font-display);font-weight:600;font-size:clamp(20px,min(8vw,4vh),60px);line-height:1.1;font-variant-numeric:tabular-nums}
+#mqSub{font-size:clamp(14px,min(4.6vw,2.8vh),28px);font-weight:700;min-height:1.2em}
+.mqhb{position:absolute;top:28%;width:58px;height:58px;border-radius:50%;border:3px solid #000;background:rgba(31,107,255,.6);color:#fff;font:800 32px system-ui;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;z-index:5;box-shadow:0 0 0 3px #fff,0 6px 14px rgba(0,0,0,.35);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mqhb:active{transform:scale(.9)}
+#mqSerM{left:10px}#mqSerP{right:10px}
+#mqRt{margin-top:6px;border-top:2px solid rgba(0,0,0,.25);padding-top:6px}
+#mqRt .l{font:700 15px/1.1 system-ui}#mqRt .s{font:600 13px/1.25 system-ui;opacity:.85}
+#mqRt .m{font-family:var(--font-display);font-weight:600;font-size:clamp(26px,5vh,44px);line-height:1.1}
+#mqRt .s3{display:flex;justify-content:space-around;margin-top:2px}
+#mqRt .s3 span{display:flex;flex-direction:column}#mqRt .s3 small{font:600 12px system-ui}#mqRt .s3 b{font-family:var(--font-display);font-weight:600;font-size:clamp(20px,3.4vh,30px);line-height:1.1}
+#mqDone{flex:0 0 auto;min-height:clamp(68px,11vh,120px);border:2px solid #000;border-radius:22px;background:#39ff14;color:#000;font-family:var(--font-display);font-weight:600;font-size:clamp(28px,min(9vw,5vh),54px);letter-spacing:.03em;cursor:pointer}
+.mqctrls{display:flex;gap:12px;flex:0 0 auto}
+.mqctrls button{flex:1;min-height:clamp(64px,11vh,120px);border-radius:20px;border:none;background:#ffd400;color:#000;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.mqctrls button svg{height:clamp(34px,6.5vh,80px);width:auto;max-width:70%}
+.mqctrls #mqPause{flex:2}
+.mqctrls button:disabled{opacity:.35;cursor:default}
+#mqEnd{position:relative;overflow:hidden;flex:0 0 auto;min-height:clamp(64px,12vh,140px);border:none;border-radius:22px;background:#ff0a3c;color:#000;font-family:var(--font-display);font-weight:600;letter-spacing:.05em;text-transform:uppercase;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:clamp(28px,min(9vw,5.4vh),60px);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#mqEnd *{pointer-events:none}
+#mqEnd small{font:600 13px system-ui;letter-spacing:0;text-transform:none}
+#mqEndFill{position:absolute;left:0;top:0;bottom:0;width:100%;background:rgba(0,0,0,.24);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+#mqEndT{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
+#mqScr.rt #mqBigN{font-size:clamp(48px,min(20vw,8.5vh),150px)}#mqScr.rt #mqPanel .ln{font-size:clamp(18px,min(6.4vw,3.2vh),46px)}#mqScr.rt #mqLines{gap:2px;margin:2px 0}#mqScr.rt #mqSes{font-size:clamp(18px,min(6vw,3vh),40px)}#mqScr.rt #mqPanel{padding-top:8px;padding-bottom:8px}#mqScr.rt #mqDone{min-height:clamp(56px,9vh,100px)}
+#mqScr.rt #mqEnd{min-height:clamp(54px,8vh,84px)}
+#mqRstBox{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72)}
+#mqRstBox .mqcard{width:min(94vw,560px);background:var(--surface);color:var(--fg);border:3px solid var(--danger);border-radius:24px;padding:22px;text-align:center;display:flex;flex-direction:column;gap:12px}
+#mqRstBox p{margin:0;font-weight:600;font-size:clamp(24px,6vw,38px);line-height:1.15}
+#mqRstBox small{color:var(--muted);font-size:clamp(16px,4vw,22px)}
+#mqRstBox button{height:clamp(60px,9vh,88px);border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--fg);font-size:clamp(20px,5vw,28px);font-weight:600}
+#mqRstYes{color:var(--danger);border-color:var(--danger)!important}#mqRstNo{background:var(--accent)!important;color:var(--on-accent)!important;border-color:var(--accent)!important}
 .rcl{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px;justify-content:center}
 .rcp{display:flex;align-items:center;gap:14px;border:2px solid var(--line);background:var(--surface);border-radius:20px;padding:16px}
 .rcp>b{flex:none;width:44px;height:44px;border-radius:50%;background:#39ff14;color:#000;display:flex;align-items:center;justify-content:center;font-size:22px}
@@ -534,6 +546,8 @@ html.rtm .ln{font-size:max(22px,min(8vw,4.2vh))}
 html.rtm #totMain,html.rtm #totSub{font-size:max(20px,min(6.5vw,3.4vh))}
 html.rtm #clock{min-height:0;margin-top:6px;padding-top:6px}
 html.rtm #clock b{font-size:clamp(20px,3.4vh,28px)}
+html.rtm #disp>*{flex-shrink:0}
+@media (orientation:portrait) and (max-height:830px){html.rtm #disp{padding-top:8px;padding-bottom:8px}html.rtm #big{font-size:min(22vw,10.5vh)}html.rtm .ln{font-size:min(7vw,3.6vh)}html.rtm .track{margin:6px 0 4px}html.rtm #lines{gap:2px}html.rtm #totMain{font-size:min(5.6vw,3vh)}html.rtm #totSub{font-size:min(4.4vw,2.4vh)}html.rtm #clock{margin-top:4px;padding-top:4px;font-size:12px;min-height:0;gap:4px}html.rtm #clock b{font-size:clamp(16px,2.8vh,22px)}html.rtm #rtTot{margin-top:4px;padding-top:4px}html.rtm #rtTB{font-size:clamp(28px,5.6vh,40px)}html.rtm #rtTot .s3{margin-top:2px}}
 @media (orientation:landscape) and (max-height:600px){
   html.rtm #big{font-size:min(15vw,24vh)}
   html.rtm .ln{font-size:min(5vw,7vh)}
@@ -1045,16 +1059,20 @@ body.rwopen{overflow:hidden}
       <button type="button" class="mqgo" id="mqGo">Empezar</button>
     </div>
     <div id="mqRun" class="mqv" data-ph="work" hidden>
-      <div class="mqtop"><span class="mqttl" id="mqTtl"></span><button type="button" id="mqEnd">Terminar<small>mantén pulsado</small></button></div>
-      <div id="mqSes">Sesión 0:00</div>
-      <div class="mqmid" id="mqWorkB"><div id="mqPz" hidden>EN PAUSA</div><div id="mqBigN">12</div><div class="mqcap">REPETICIONES</div></div>
-      <div class="mqmid" id="mqAskB" hidden><div class="mqcap">¿CUÁNTAS HICISTE?</div><div class="mqask2"><button type="button" id="mqAskM" aria-label="Menos">&minus;</button><div id="mqAskN">12</div><button type="button" id="mqAskP" aria-label="Más">+</button></div></div>
-      <div class="mqmid" id="mqRestB" hidden><div class="mqcap">DESCANSO</div><div id="mqRestN">1:15</div><div id="mqRestNx"></div><div class="mqcap" id="mqRestPv"></div></div>
-      <div class="mqpair" id="mqPair"><div class="mqbox"><small>SERIE</small><b id="mqSerB">1 de 4</b><div class="mqpm"><button type="button" id="mqSerM" aria-label="Quitar una serie">&minus;</button><button type="button" id="mqSerP" aria-label="Agregar una serie">+</button></div></div><div class="mqbox"><small>MÁQUINA</small><b id="mqMaqB">1 de 4</b><i id="mqMaqN"></i></div></div>
-      <button type="button" class="mqdone" id="mqDone">Terminé la serie</button>
-      <button type="button" class="mqdone" id="mqConf" hidden>Confirmar 12</button>
-      <button type="button" class="mqdone" id="mqSkipR" hidden>Empezar serie ya</button>
-      <div class="mqctl" id="mqCtl"><button type="button" id="mqPause">Pausa</button><button type="button" id="mqNext">Siguiente</button><button type="button" id="mqRst">Reiniciar<small>mantén</small></button></div>
+      <section id="mqPanel" aria-live="polite">
+        <div id="mqPhase">Rutina de pecho</div>
+        <button type="button" class="mqhb" id="mqSerM" aria-label="Quitar una serie">&minus;</button>
+        <button type="button" class="mqhb" id="mqSerP" aria-label="Agregar una serie">+</button>
+        <div id="mqBigN">12</div>
+        <div id="mqLines"><div class="ln" id="mqL1"></div><div class="ln" id="mqL2"></div></div>
+        <div id="mqSes">Sesión 0:00</div>
+        <div id="mqSub"></div>
+        <div id="mqRt" hidden><div class="l">Tiempo total rutina completa</div><div class="m" id="mqRTB">0:00</div><div class="s" id="mqRTS"></div><div class="s3"><span><small>Llevas</small><b id="mqRXL">0:00</b></span><span><small>Inicio</small><b id="mqRXI">--:--</b></span><span><small>Término</small><b id="mqRXE">--:--</b></span></div></div>
+      </section>
+      <button type="button" id="mqDone">Terminé la serie</button>
+      <div class="mqctrls"><button type="button" id="mqPause" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1" fill="#000"/><rect x="14" y="4" width="5" height="16" rx="1" fill="#000"/></svg></button><button type="button" id="mqNext" aria-label="Pasar a la siguiente máquina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14l9-7zM12 5v14l9-7z" fill="#000"/><rect x="20" y="5" width="3" height="14" rx="1" fill="#000"/></svg></button><button type="button" id="mqRst" aria-label="Reiniciar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/><path d="M20 3v6h-6z" fill="#000"/></svg></button></div>
+      <button type="button" id="mqEnd" aria-label="Terminar sesión: mantén apretado 1,5 segundos"><span id="mqEndFill" aria-hidden="true"></span><span id="mqEndT"><span id="mqEndMain">Terminar Sesión</span><small>Mantén 1,5 segundos</small></span></button>
+      <div id="mqRstBox" hidden><div class="mqcard"><p>¿Reiniciar la sesión?</p><small>Vuelves a la máquina 1, serie 1 y el reloj parte de cero.</small><button type="button" id="mqRstYes">Sí, reiniciar</button><button type="button" id="mqRstNo">No, seguir</button></div></div>
     </div>
   </div>
   <div id="rcSum" hidden>
@@ -1132,7 +1150,7 @@ body.rwopen{overflow:hidden}
     <textarea id="evTxt" readonly rows="9" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;padding:8px"></textarea>
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 14px"><button type="button" id="evCopy" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Copiar</button><button type="button" id="evClr" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Borrar</button><small id="evMsg" class="xnote"></small></div>
   </details>
-  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 117</small>
+  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 118</small>
   </div></div>
 
   <div class="panel" id="histPanel" role="dialog" aria-label="Registro" hidden><div class="pin"><div class="phead"><h2>Registro</h2><div class="phb"><button type="button" class="hic" id="histClose" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button></div></div>
@@ -3045,28 +3063,39 @@ function mqBegin(){
   mqPaintRun();mqSayWork();
 }
 function mqSayWork(){
-  var s=MQ.s;
-  if(s===0)mqV(['mq0'],mqName(MQ.m)+'. Serie 1');else mqV(s<12?['serie','n'+(s+1)]:['mq0'],'Serie '+(s+1));
+  var q=MQ.cfg,s=MQ.s+1,m=MQ.m+1,seq=[],tx='';
+  if(MQ.s===0){seq.push('ejercicio','n'+m,'de','n'+q.m);tx='Máquina '+m+' de '+q.m+'. '}
+  seq.push('serie','n'+s,'de','n'+q.s);tx+='Serie '+s+' de '+q.s;
+  if(q.s>12||q.m>12)seq=['mq0'];
+  mqV(seq,tx);
 }
-function mqClock(){$('mqSes').textContent='Sesión '+fmtDur(Math.floor(mqEl()/1000))}
+function mqClock(){
+  $('mqSes').textContent='Sesión '+fmtDur(Math.floor(mqEl()/1000));
+  if(MQ.rt&&RT.on)try{var cc=rtCalc();rtFillBox('mqRTB','mqRTS','mqRX',cc);if(cc.unk){$('mqRTB').textContent='—';$('mqRTS').textContent=cc.ord}}catch(e){}
+}
 function mqPaintRun(){
-  var q=MQ.cfg,ph=MQ.ph,pz=MQ.paused;
-  $('mqRun').setAttribute('data-ph',ph);
-  $('mqTtl').innerHTML=DBSVG+'<span>'+(q.r==='Otra'?'Máquinas':'Rutina de '+q.r.toLowerCase())+'</span>';
-  $('mqWorkB').hidden=ph!=='work';$('mqAskB').hidden=ph!=='ask';$('mqRestB').hidden=ph!=='rest';
-  $('mqDone').hidden=ph!=='work';$('mqConf').hidden=ph!=='ask';$('mqSkipR').hidden=ph!=='rest';
-  $('mqCtl').hidden=ph==='ask';$('mqPair').hidden=ph==='ask';
-  $('mqBigN').textContent=q.p;$('mqPz').hidden=!(pz&&ph==='work');
-  $('mqSerB').textContent=(MQ.s+1)+' de '+q.s;$('mqMaqB').textContent=(MQ.m+1)+' de '+q.m;$('mqMaqN').textContent=mqName(MQ.m);
-  $('mqAskN').textContent=MQ.ask;$('mqConf').textContent='Confirmar '+MQ.ask;
-  $('mqPause').textContent=pz?'Seguir':'Pausa';
-  $('mqNext').disabled=!(ph==='work'&&MQ.m<q.m-1);
-  $('mqSerM').disabled=q.s<=MQ.s+1;
-  if(ph==='rest'){
-    $('mqRestNx').textContent='Sigue: '+mqName(MQ.m)+' · Serie '+(MQ.s+1);
-    $('mqRestPv').textContent='Última: '+MQ.prev+' repeticiones';
-    $('mqRestN').textContent=fmtDur(pz?Math.ceil(MQ.restLeft/1000):Math.max(0,Math.ceil((MQ.restEnd-Date.now())/1000)));
-  }
+  var q=MQ.cfg,ph=MQ.ph,pz=MQ.paused,rest=ph==='rest',ask=ph==='ask';
+  var ttl=q.r==='Otra'?'Máquinas':'Rutina de '+q.r.toLowerCase();
+  var nm=String(q.n[MQ.m]||'').trim();
+  $('mqRun').setAttribute('data-ph',rest?'rest':'work');
+  $('mqScr').classList.toggle('rt',!!(MQ.rt&&RT.on));
+  $('mqRt').hidden=!(MQ.rt&&RT.on);
+  $('mqPhase').textContent=ask?'¿Cuántas hiciste?':rest?'Descanso':(pz?'En pausa':ttl);
+  if(ask)$('mqBigN').innerHTML=MQ.ask;
+  else if(rest)$('mqBigN').textContent=fmtDur(pz?Math.ceil(MQ.restLeft/1000):Math.max(0,Math.ceil((MQ.restEnd-Date.now())/1000)));
+  else $('mqBigN').innerHTML=q.p+'<small> reps</small>';
+  $('mqL1').innerHTML='<span class="lw">'+(rest?'Sigue: serie':'Serie')+'</span><span class="lv">'+(MQ.s+1)+' de '+q.s+'</span>';
+  $('mqL2').innerHTML='<span class="lw">Máquina'+(nm?' · '+nm.replace(/</g,'&lt;'):'')+'</span><span class="lv">'+(MQ.m+1)+' de '+q.m+'</span>';
+  $('mqSub').textContent=rest?'Última: '+MQ.prev+' repeticiones':(ask?'Ajusta con − y +':'');
+  $('mqDone').textContent=ask?'Confirmar '+MQ.ask:rest?'Empezar serie ya':'Terminé la serie';
+  $('mqSerM').setAttribute('aria-label',ask?'Una repetición menos':'Quitar una serie');
+  $('mqSerP').setAttribute('aria-label',ask?'Una repetición más':'Agregar una serie');
+  $('mqSerM').disabled=ask?false:q.s<=MQ.s+1;
+  $('mqPause').innerHTML=pz?GOI.play:GOI.pause;
+  $('mqPause').setAttribute('aria-label',pz?'Continuar':'Pausar');
+  $('mqPause').disabled=ask;
+  $('mqNext').disabled=!(ph==='work'&&!pz&&MQ.m<q.m-1);
+  $('mqEndMain').textContent=(MQ.rt&&RT.on)?'Terminar':'Terminar Sesión';
   mqClock();
 }
 function mqTick(){
@@ -3075,7 +3104,7 @@ function mqTick(){
   if(MQ.ph==='rest'&&!MQ.paused){
     var l=Math.ceil((MQ.restEnd-Date.now())/1000);
     if(l<=0){mqToWork();return}
-    if(l!==MQ.lastL){MQ.lastL=l;$('mqRestN').textContent=fmtDur(l);if(l<=3)try{play(SND.restEnd)}catch(e){}}
+    if(l!==MQ.lastL){MQ.lastL=l;$('mqBigN').textContent=fmtDur(l);if(l<=3)try{play(SND.restEnd)}catch(e){}}
   }
 }
 function mqToWork(){
@@ -3083,13 +3112,7 @@ function mqToWork(){
   try{play(SND.seriesStart)}catch(e){}
   setTimeout(mqSayWork,500);
 }
-$('mqDone').onclick=function(){
-  if(!MQ.on||MQ.paused||MQ.ph!=='work')return;
-  MQ.ph='ask';MQ.ask=MQ.cfg.p;mqPaintRun();try{play(SND.restStart)}catch(e){}
-};
-$('mqAskM').onclick=function(){MQ.ask=Math.max(0,MQ.ask-1);mqPaintRun()};
-$('mqAskP').onclick=function(){MQ.ask=Math.min(999,MQ.ask+1);mqPaintRun()};
-$('mqConf').onclick=function(){
+function mqConfirm(){
   if(!MQ.on||MQ.ph!=='ask')return;
   var a=MQ.reps[MQ.m]=MQ.reps[MQ.m]||[];a[MQ.s]=MQ.ask;
   var q=MQ.cfg,lastS=MQ.s>=q.s-1,lastM=MQ.m>=q.m-1;
@@ -3100,8 +3123,13 @@ $('mqConf').onclick=function(){
     MQ.ph='rest';MQ.restEnd=Date.now()+q.d*1000;MQ.lastL=-1;
     mqPaintRun();mqV(['desc'],'Descansa');
   }else mqToWork();
+}
+$('mqDone').onclick=function(){
+  if(!MQ.on||MQ.paused)return;
+  if(MQ.ph==='work'){MQ.ph='ask';MQ.ask=MQ.cfg.p;mqPaintRun();try{play(SND.restStart)}catch(e){}}
+  else if(MQ.ph==='ask')mqConfirm();
+  else if(MQ.ph==='rest')mqToWork();
 };
-$('mqSkipR').onclick=function(){if(MQ.on&&MQ.ph==='rest'&&!MQ.paused)mqToWork()};
 $('mqPause').onclick=function(){
   if(!MQ.on||MQ.ph==='ask')return;
   var now=Date.now();
@@ -3113,20 +3141,43 @@ $('mqNext').onclick=function(){
   if(!MQ.on||MQ.paused||MQ.ph!=='work'||MQ.m>=MQ.cfg.m-1)return;
   MQ.m++;MQ.s=0;mqPaintRun();mqSayWork();
 };
-$('mqSerP').onclick=function(){if(MQ.on&&MQ.cfg.s<20){MQ.cfg.s++;mqPaintRun()}};
-$('mqSerM').onclick=function(){if(MQ.on&&MQ.cfg.s>MQ.s+1){MQ.cfg.s--;mqPaintRun()}};
-function mqHold(b,fn){
-  var t=0;
-  function en(){if(t){clearTimeout(t);t=0}b.classList.remove('hl')}
-  b.addEventListener('pointerdown',function(e){e.preventDefault();en();b.classList.add('hl');t=setTimeout(function(){t=0;b.classList.remove('hl');fn()},900)});
-  ['pointerup','pointerleave','pointercancel'].forEach(function(n){b.addEventListener(n,en)});
-  b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}});
-}
-mqHold($('mqRst'),function(){
+$('mqSerP').onclick=function(){
+  if(!MQ.on)return;
+  if(MQ.ph==='ask'){MQ.ask=Math.min(999,MQ.ask+1);mqPaintRun();return}
+  if(MQ.cfg.s<20){MQ.cfg.s++;mqPaintRun()}
+};
+$('mqSerM').onclick=function(){
+  if(!MQ.on)return;
+  if(MQ.ph==='ask'){MQ.ask=Math.max(0,MQ.ask-1);mqPaintRun();return}
+  if(MQ.cfg.s>MQ.s+1){MQ.cfg.s--;mqPaintRun()}
+};
+function mqDoRestart(){
   if(!MQ.on)return;var rt=MQ.rt,cf=MQ.cfg;MQ=mqNew();MQ.rt=rt;MQ.cfg=cf;
   evLog('MÁQUINAS · reiniciada');mqPaintRun();mqSayWork();
-});
-mqHold($('mqEnd'),function(){mqFinish(false)});
+}
+$('mqRst').onclick=function(){if(MQ.on)$('mqRstBox').hidden=false};
+$('mqRstNo').onclick=function(){$('mqRstBox').hidden=true};
+$('mqRstYes').onclick=function(){$('mqRstBox').hidden=true;mqDoRestart()};
+var mqHT=0,mqHRaf=0,mqHOn=false,MQ_HOLD=1500;
+function mqHReset(){mqHOn=false;if(mqHRaf){cancelAnimationFrame(mqHRaf);mqHRaf=0}$('mqEndFill').style.transition='transform .28s ease-out';$('mqEndFill').style.transform='scaleX(0)'}
+function mqHStep(){
+  if(!mqHOn)return;
+  var el=Date.now()-mqHT,pr=Math.min(1,el/MQ_HOLD);
+  $('mqEndFill').style.transform='scaleX('+pr+')';
+  if(el>=MQ_HOLD){mqHReset();mqFinish(false);return}
+  mqHRaf=requestAnimationFrame(mqHStep);
+}
+(function(){
+  var b=$('mqEnd');
+  b.addEventListener('pointerdown',function(e){
+    e.preventDefault();if(!MQ.on||mqHOn)return;
+    try{b.setPointerCapture(e.pointerId)}catch(x){}
+    mqHOn=true;mqHT=Date.now();$('mqEndFill').style.transition='none';mqHRaf=requestAnimationFrame(mqHStep);
+  });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){b.addEventListener(n,function(){if(mqHOn)mqHReset()})});
+  b.addEventListener('contextmenu',function(e){e.preventDefault()});
+  b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();mqFinish(false)}});
+})();
 function mqFinish(done){
   if(!MQ.on)return;
   var el=mqEl(),q=MQ.cfg,any=false,reps=[];
@@ -3713,7 +3764,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 <script>
 (function(){
-  var APP_VERSION='v117';
+  var APP_VERSION='v118';
   var sp=document.getElementById('splash');
   if(!sp)return;
   document.getElementById('spVer').textContent=APP_VERSION;
