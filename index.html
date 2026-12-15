@@ -201,8 +201,8 @@ html.run #disp{flex:0 1 auto}
 #fcM.fl{background:#ff0a3c;color:#fff;border-color:#000}#fcM.fl .hmmed{color:#fff}.fcrow.fl{background:#ff0a3c}.fcrow.fl #fcK{color:#fff}#fcHome.fl{background:#ff0a3c;border-color:#ff0a3c;color:#fff}#rtMenu .rtbig.fl{background:#ff0a3c;color:#fff;border-color:#000}#rtMenu .rtbig.fl .hand{stroke:#ff0a3c}
 .mqv{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px}
 .mqlab{flex:none;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
-.mqchips{flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mqchips button{border:2px solid var(--line);background:var(--surface);color:var(--fg);border-radius:18px;font-size:clamp(20px,5vw,30px);font-weight:700;cursor:pointer;padding:0}
+.mqchips{flex:2.2 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,minmax(0,1fr));gap:8px}
+.mqchips button{min-height:0;border:2px solid var(--line);background:var(--surface);color:var(--fg);border-radius:16px;font-size:clamp(18px,4.6vw,28px);font-weight:700;cursor:pointer;padding:0}
 .mqchips button.on{background:#39ff14;color:#000;border-color:#000}
 .mqrow{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:10px;border:2px solid var(--line);background:var(--surface);border-radius:18px;padding:0 10px 0 16px}
 .mqrow>span{font-size:clamp(17px,4.4vw,24px);font-weight:700}
@@ -233,6 +233,28 @@ html.run #disp{flex:0 1 auto}
 #mqRt .m{font-family:var(--font-display);font-weight:600;font-size:clamp(26px,5vh,44px);line-height:1.1}
 #mqRt .s3{display:flex;justify-content:space-around;margin-top:2px}
 #mqRt .s3 span{display:flex;flex-direction:column}#mqRt .s3 small{font:600 12px system-ui}#mqRt .s3 b{font-family:var(--font-display);font-weight:600;font-size:clamp(20px,3.4vh,30px);line-height:1.1}
+#mqRun.pk #mqPanel{flex:0 0 auto}
+#mqRun.pk .mqhb,#mqRun.pk #mqSub,#mqRun.pk #mqSes,#mqRun.pk #mqDone,#mqRun.pk .mqctrls{display:none}
+#mqRun.pk #mqLines .ln{font-size:clamp(16px,min(5vw,2.6vh),26px)}
+#mqRun.pk #mqBigN{font-size:clamp(44px,min(16vw,8vh),84px)}
+#mqRun.pk[data-pick="1"] #mqBigN{display:none}
+#mqPick{flex:1 1 0;min-height:0;overflow:auto;background:var(--surface);border:2px solid #000;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:10px}
+#mqPick[hidden]{display:none}
+#mqPick .gt{display:flex;align-items:center;gap:8px;font:700 18px system-ui;text-decoration:underline;text-underline-offset:4px;color:var(--fg)}
+#mqPick .gt svg{width:22px;height:22px;flex:none;color:var(--accent)}
+#mqPick .gb{border:2.5px solid #000;border-radius:16px;background:#fff;color:#000;font-family:var(--font-display);font-weight:600;font-size:clamp(22px,min(7vw,3.6vh),34px);letter-spacing:.03em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 6px;cursor:pointer}
+#mqPick .gb.cur{background:#39ff14;min-height:68px;font-size:clamp(26px,min(8vw,4.2vh),40px)}
+#mqPick .gg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#hrep{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+#hrep[hidden]{display:none}
+#hrep .rt{display:flex;align-items:center;gap:8px;margin-bottom:10px;font:700 18px system-ui;text-decoration:underline;text-underline-offset:4px}
+#hrep .rt svg{width:22px;height:22px;flex:none;color:var(--accent)}
+#hrep .rb{font-family:var(--font-display);font-weight:700;font-size:40px;line-height:1.1}#hrep .rb small{font:600 16px system-ui}
+#hrep .rs{font:600 14px system-ui;color:var(--muted);margin-bottom:10px}
+#hrep .rr{margin:7px 0}#hrep .rr div:first-child{display:flex;justify-content:space-between;font:600 15px system-ui}
+#hrep .rr i{font-style:normal;color:var(--muted);font-weight:500;font-size:13px}
+#hrep .rk{height:8px;border-radius:4px;background:var(--line)}#hrep .rk div{height:8px;border-radius:4px;background:var(--accent)}
+#hrep .rp{border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font:600 15px system-ui}#hrep .rp div{display:flex;justify-content:space-between;padding:3px 0}
 #mqDone{flex:0 0 auto;min-height:clamp(68px,11vh,120px);border:2px solid #000;border-radius:22px;background:#39ff14;color:#000;font-family:var(--font-display);font-weight:600;font-size:clamp(28px,min(9vw,5vh),54px);letter-spacing:.03em;cursor:pointer}
 .mqctrls{display:flex;gap:12px;flex:0 0 auto}
 .mqctrls button{flex:1;min-height:clamp(64px,11vh,120px);border-radius:20px;border:none;background:#ffd400;color:#000;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
@@ -1047,9 +1069,9 @@ body.rwopen{overflow:hidden}
   </div>
   <div id="mqScr" hidden>
     <div id="mqSet" class="mqv">
-      <div class="mqtop"><button type="button" class="mqcir" id="mqHome" aria-label="Inicio"></button><span class="mqttl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="8" width="3.2" height="8" rx="1" fill="currentColor"/><rect x="4.6" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="8.2" y="10.6" width="7.6" height="2.8" fill="currentColor"/><rect x="15.8" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="19.8" y="8" width="3.2" height="8" rx="1" fill="currentColor"/></svg> Máquinas</span><button type="button" class="mqcir" id="mqBackT" aria-label="Volver" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button></div>
+      <div class="mqtop"><button type="button" class="mqcir" id="mqBackT" aria-label="Volver" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="mqttl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="8" width="3.2" height="8" rx="1" fill="currentColor"/><rect x="4.6" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="8.2" y="10.6" width="7.6" height="2.8" fill="currentColor"/><rect x="15.8" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="19.8" y="8" width="3.2" height="8" rx="1" fill="currentColor"/></svg> Máquinas</span><button type="button" class="mqcir" id="mqHome" aria-label="Inicio"></button></div>
       <div class="mqlab">RUTINA</div>
-      <div class="mqchips" id="mqChips"><button type="button" data-r="Pecho">Pecho</button><button type="button" data-r="Piernas">Piernas</button><button type="button" data-r="Brazos">Brazos</button><button type="button" data-r="Otra">Otra</button></div>
+      <div class="mqchips" id="mqChips"><button type="button" data-r="Pecho">Pecho</button><button type="button" data-r="Espalda">Espalda</button><button type="button" data-r="Piernas">Piernas</button><button type="button" data-r="Brazos">Brazos</button><button type="button" data-r="Hombros">Hombros</button><button type="button" data-r="Abdomen">Abdomen</button><button type="button" data-r="Otra">Otra</button></div>
       <div class="mqrow" data-k="m"><span>Máquinas</span><div class="mqst"><button type="button" data-d="-1" aria-label="Menos">&minus;</button><b>4</b><button type="button" data-d="1" aria-label="Más">+</button></div></div>
       <div class="mqrow" data-k="s"><span>Series</span><div class="mqst"><button type="button" data-d="-1" aria-label="Menos">&minus;</button><b>4</b><button type="button" data-d="1" aria-label="Más">+</button></div></div>
       <div class="mqrow" data-k="p"><span>Repeticiones</span><div class="mqst"><button type="button" data-d="-1" aria-label="Menos">&minus;</button><b>12</b><button type="button" data-d="1" aria-label="Más">+</button></div></div>
@@ -1069,6 +1091,7 @@ body.rwopen{overflow:hidden}
         <div id="mqSub"></div>
         <div id="mqRt" hidden><div class="l">Tiempo total rutina completa</div><div class="m" id="mqRTB">0:00</div><div class="s" id="mqRTS"></div><div class="s3"><span><small>Llevas</small><b id="mqRXL">0:00</b></span><span><small>Inicio</small><b id="mqRXI">--:--</b></span><span><small>Término</small><b id="mqRXE">--:--</b></span></div></div>
       </section>
+      <div id="mqPick" hidden></div>
       <button type="button" id="mqDone">Terminé la serie</button>
       <div class="mqctrls"><button type="button" id="mqPause" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1" fill="#000"/><rect x="14" y="4" width="5" height="16" rx="1" fill="#000"/></svg></button><button type="button" id="mqNext" aria-label="Pasar a la siguiente máquina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14l9-7zM12 5v14l9-7z" fill="#000"/><rect x="20" y="5" width="3" height="14" rx="1" fill="#000"/></svg></button><button type="button" id="mqRst" aria-label="Reiniciar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/><path d="M20 3v6h-6z" fill="#000"/></svg></button></div>
       <button type="button" id="mqEnd" aria-label="Terminar sesión: mantén apretado 1,5 segundos"><span id="mqEndFill" aria-hidden="true"></span><span id="mqEndT"><span id="mqEndMain">Terminar Sesión</span></span></button>
@@ -1150,7 +1173,7 @@ body.rwopen{overflow:hidden}
     <textarea id="evTxt" readonly rows="9" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;padding:8px"></textarea>
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 14px"><button type="button" id="evCopy" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Copiar</button><button type="button" id="evClr" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Borrar</button><small id="evMsg" class="xnote"></small></div>
   </details>
-  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 123</small>
+  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 124</small>
   </div></div>
 
   <div class="panel" id="histPanel" role="dialog" aria-label="Registro" hidden><div class="pin"><div class="phead"><h2>Registro</h2><div class="phb"><button type="button" class="hic" id="histClose" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button></div></div>
@@ -1189,6 +1212,7 @@ body.rwopen{overflow:hidden}
     <div id="msg" role="status"></div>
     <textarea id="cpy" readonly hidden aria-label="Texto del registro"></textarea>
     <div id="hstats"></div>
+    <div id="hrep" hidden></div>
     <ul id="hlist"></ul>
   </section>
   </div></div>
@@ -2229,7 +2253,9 @@ function chartHTML(){
     +'<div class="hst-l">'+lg+'</div>'+box+'</div>';
 }
 function fmtHM(sec){var tm=Math.floor(sec/60),h=Math.floor(tm/60),m=tm%60;return h?h+' h '+m+' min':m+' min'}
-function cfgStr(e){if(e.mq){var tr=0;(e.mq.reps||[]).forEach(function(a){(a||[]).forEach(function(x){tr+=+x||0})});return 'Máquinas · '+e.mq.n+' · '+e.mq.m+' máquinas · '+e.mq.s+' series × '+e.mq.p+' repeticiones'+(tr?' · hiciste '+tr:'')}if(e.t==='c')return (e.m==='t'&&e.g)?'Temporizador '+Math.round(e.g/60)+' min':'Cronómetro';return e.S+' series × '+e.E+' ejercicios · ejercicio '+fmtU(e.w)}
+function mqGroups(e){var o=[],q=e.mq||{},R=q.reps||[];for(var i=0;i<R.length;i++){var a=R[i]||[];if(!a.length)continue;var t=0;a.forEach(function(x){t+=+x||0});o.push({g:(q.g&&q.g[i])||q.n||'Otra',t:t})}return o}
+function mqGLabel(e){var u=[];mqGroups(e).forEach(function(x){if(u.indexOf(x.g)<0)u.push(x.g)});return u.length?u.join(' + '):e.mq.n}
+function cfgStr(e){if(e.mq){var tr=0;(e.mq.reps||[]).forEach(function(a){(a||[]).forEach(function(x){tr+=+x||0})});return 'Máquinas · '+mqGLabel(e)+' · '+e.mq.m+' máquinas · '+e.mq.s+' series × '+e.mq.p+' repeticiones'+(tr?' · hiciste '+tr:'')}if(e.t==='c')return (e.m==='t'&&e.g)?'Temporizador '+Math.round(e.g/60)+' min':'Cronómetro';return e.S+' series × '+e.E+' ejercicios · ejercicio '+fmtU(e.w)}
 function openDel(target){
   delTarget=target;$('delYes').textContent='Sí, borrar';
   if(target==='merge'){
@@ -2296,7 +2322,25 @@ function fltBtns(kind,key,cur){
     +'<button type="button" class="hf f'+(cur==='f'?' on':'')+'" data-fk="'+kind+'" data-fy="'+key+'" data-ft="f" aria-pressed="'+(cur==='f')+'" aria-label="Ver solo fuerza">'+FARM+'</button>'
     +'<button type="button" class="hf c'+(cur==='c'?' on':'')+'" data-fk="'+kind+'" data-fy="'+key+'" data-ft="c" aria-pressed="'+(cur==='c')+'" aria-label="Ver solo cardio">'+FRUN+'</button></span>';
 }
+function repRender(){
+  var box=$('hrep');if(!box)return;
+  var G={},S={},tot=0,ses=0,now=new Date(),dn=function(t){return new Date(new Date(t).getTime()-4*36e5)},nd=dn(now),
+  wk0=function(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x.getTime()},w=wk0(nd),wT=0,mT=0,yT=0;
+  hist.forEach(function(e){if(!e.mq)return;var gs=mqGroups(e),t=0,seen={};if(!gs.length)return;
+    gs.forEach(function(x){G[x.g]=(G[x.g]||0)+x.t;t+=x.t;if(!seen[x.g]){seen[x.g]=1;S[x.g]=(S[x.g]||0)+1}});
+    tot+=t;ses++;var d=dn(e.ts);if(isNaN(d.getTime()))return;
+    if(d.getFullYear()===nd.getFullYear()){yT+=t;if(d.getMonth()===nd.getMonth())mT+=t}
+    if(wk0(d)===w)wT+=t});
+  if(!ses){box.hidden=true;box.innerHTML='';return}
+  var ks=Object.keys(G).filter(function(k){return G[k]>0}).sort(function(a,b){return G[b]-G[a]}),mx=ks.length?G[ks[0]]:1,f=function(n){return n.toLocaleString('es-CL')},
+  MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var h='<div class="rt">'+GICON+'Repeticiones en máquinas</div><div class="rb">'+f(tot)+' <small>repeticiones</small></div><div class="rs">'+ses+(ses===1?' sesión':' sesiones')+' · por músculo</div>';
+  ks.forEach(function(k){h+='<div class="rr"><div><span>'+k+'</span><span>'+f(G[k])+' <i>· '+S[k]+(S[k]===1?' ses.':' ses.')+'</i></span></div><div class="rk"><div style="width:'+Math.max(3,Math.round(G[k]/mx*100))+'%"></div></div></div>'});
+  h+='<div class="rp"><div><span>Esta semana</span><b>'+f(wT)+'</b></div><div><span>'+MN[nd.getMonth()].charAt(0).toUpperCase()+MN[nd.getMonth()].slice(1)+' '+nd.getFullYear()+'</span><b>'+f(mT)+'</b></div><div><span>'+nd.getFullYear()+'</span><b>'+f(yT)+'</b></div></div>';
+  box.innerHTML=h;box.hidden=false;
+}
 function renderHist(){
+  try{repRender()}catch(e){}
   var list=$('hlist'),h='';
   var ids={};hist.forEach(function(e){ids[e.id]=1});for(var k in sel)if(!ids[k])delete sel[k];
   if(selMode&&!hist.length){selMode=false;sel={};$('selBar').hidden=true}
@@ -2751,7 +2795,7 @@ $('impChk').onclick=function(){
     var c={id:Math.round(e.id),ts:e.ts,dur:n(e.dur),S:n(e.S),E:n(e.E),w:n(e.w),st:n(e.st),r:n(e.r),sr:n(e.sr),done:!!e.done};
     if(e.t==='c'){c.t='c';c.m=e.m==='t'?'t':'c';c.g=n(e.g)}
     if(e.mq&&typeof e.mq==='object'){var q=e.mq,cl=function(x){return Math.max(0,Math.min(999,Math.round(+x||0)))};
-      c.mq={n:MQR.indexOf(q.n)>=0?q.n:'Otra',m:Math.min(20,n(q.m)),s:Math.min(20,n(q.s)),p:Math.min(100,n(q.p)),reps:Array.isArray(q.reps)?q.reps.slice(0,20).map(function(a){return Array.isArray(a)?a.slice(0,20).map(cl):[]}):[]}}
+      c.mq={n:MQR.indexOf(q.n)>=0?q.n:'Otra',m:Math.min(20,n(q.m)),s:Math.min(20,n(q.s)),p:Math.min(100,n(q.p)),reps:Array.isArray(q.reps)?q.reps.slice(0,20).map(function(a){return Array.isArray(a)?a.slice(0,20).map(cl):[]}):[]};if(Array.isArray(q.g))c.mq.g=q.g.slice(0,20).map(function(x){return MQR.indexOf(x)>=0?x:'Otra'})}
     if(isFinite(e.rt))c.rt=Math.round(e.rt);
     if(isFinite(e.mg)&&e.mg>1)c.mg=Math.round(e.mg);
     good.push(c);if(!have[c.id]){have[c.id]=1;fresh++}
@@ -3005,7 +3049,7 @@ function hmGo(b,fn){b.classList.add('on');setTimeout(function(){b.classList.remo
 $('hmF').onclick=function(){hmGo(this,function(){fcOpen(false)})};
 var DBSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="8" width="3.2" height="8" rx="1" fill="currentColor"/><rect x="4.6" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="8.2" y="10.6" width="7.6" height="2.8" fill="currentColor"/><rect x="15.8" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="19.8" y="8" width="3.2" height="8" rx="1" fill="currentColor"/></svg>';
 /* ===== Modo Máquinas ===== */
-var KEY_MQ='tempEntreno.mq',MQR=['Pecho','Piernas','Brazos','Otra'],MQ={on:false},mqRt=false,mqTI=0,fcRt=false;
+var KEY_MQ='tempEntreno.mq',MQR=['Pecho','Espalda','Piernas','Brazos','Hombros','Abdomen','Otra'],MQ={on:false},mqRt=false,mqTI=0,fcRt=false;
 function mqClean(c){
   var o={r:'Pecho',m:4,s:4,p:12,d:75,n:[]};
   function g(k,a,b){var v=Math.round(+c[k]);if(isFinite(v)&&v>=a&&v<=b)o[k]=v}
@@ -3052,7 +3096,7 @@ $('mqGo').onclick=function(){
 };
 function mqEl(){return MQ.acc+((MQ.paused||!MQ.run0)?0:Date.now()-MQ.run0)}
 function mqV(seq,txt){try{if(voiceActive())say(seq,txt)}catch(e){}}
-function mqNew(){var now=Date.now();return {on:true,paused:false,acc:0,run0:now,t0:now,m:0,s:0,ph:'work',restEnd:0,restLeft:0,lastL:-1,reps:[],ask:0,prev:0,last:null,conf:false,rt:!!RT.on,cfg:{r:MQC.r,m:MQC.m,s:MQC.s,p:MQC.p,d:MQC.d,n:MQC.n.slice()}}}
+function mqNew(){var now=Date.now();return {on:true,paused:false,acc:0,run0:now,t0:now,m:0,s:0,ph:'work',restEnd:0,restLeft:0,lastL:-1,reps:[],ask:0,prev:0,last:null,conf:false,pick:false,g:[MQC.r],rt:!!RT.on,cfg:{r:MQC.r,m:MQC.m,s:MQC.s,p:MQC.p,d:MQC.d,n:MQC.n.slice()}}}
 function mqBegin(){
   if(MQ.on)return;
   ensureAudio();MQ=mqNew();
@@ -3073,14 +3117,22 @@ function mqClock(){
   $('mqSes').textContent='Sesión '+fmtDur(Math.floor(mqEl()/1000));
   if(MQ.rt&&RT.on)try{var cc=rtCalc();rtFillBox('mqRTB','mqRTS','mqRX',cc);if(cc.unk){$('mqRTB').textContent='—';$('mqRTS').textContent=cc.ord}}catch(e){}
 }
+var GICON='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="8" width="3.2" height="8" rx="1" fill="currentColor"/><rect x="4.6" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="8.2" y="10.6" width="7.6" height="2.8" fill="currentColor"/><rect x="15.8" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="19.8" y="8" width="3.2" height="8" rx="1" fill="currentColor"/></svg>';
+function mqPickPaint(on,cg){
+  var b=$('mqPick');b.hidden=!on;if(!on){b.innerHTML='';return}
+  var q=MQ.cfg,h='<div class="gt">'+GICON+'Próxima máquina · '+(MQ.m+1)+' de '+q.m+'</div><button type="button" class="gb cur" data-g="'+cg+'">'+cg+'</button><div class="gg">';
+  MQR.forEach(function(g){if(g!==cg)h+='<button type="button" class="gb" data-g="'+g+'">'+g+'</button>'});
+  b.innerHTML=h+'</div>';
+}
 function mqPaintRun(){
   var q=MQ.cfg,ph=MQ.ph,pz=MQ.paused,rest=ph==='rest',ask=ph==='ask';
-  var ttl=q.r==='Otra'?'Máquinas':'Rutina de '+q.r.toLowerCase();
+  var cg=MQ.g[MQ.m]||q.r,ttl=cg==='Otra'?'Máquinas':'Rutina de '+cg.toLowerCase();
+  var pk=!!MQ.pick||ph==='pick',pk1=ph==='pick';
   var nm=String(q.n[MQ.m]||'').trim();
-  $('mqRun').setAttribute('data-ph',rest?'rest':'work');
+  $('mqRun').setAttribute('data-ph',(rest||pk1)?'rest':'work');$('mqRun').classList.toggle('pk',pk);$('mqRun').setAttribute('data-pick',pk1?'1':'0');mqPickPaint(pk,cg);
   $('mqScr').classList.toggle('rt',!!(MQ.rt&&RT.on));
   $('mqRt').hidden=!(MQ.rt&&RT.on);
-  $('mqPhase').textContent=ask?'¿Cuántas hiciste?':rest?'Descanso':(pz?'En pausa':ttl);
+  $('mqPhase').textContent=pk1?'Elige el músculo':ask?'¿Cuántas hiciste?':rest?'Descanso':(pz?'En pausa':ttl);
   if(ask)$('mqBigN').innerHTML=MQ.ask;
   else if(rest)$('mqBigN').textContent=fmtDur(pz?Math.ceil(MQ.restLeft/1000):Math.max(0,Math.ceil((MQ.restEnd-Date.now())/1000)));
   else $('mqBigN').innerHTML=q.p+'<small> reps</small>';
@@ -3109,7 +3161,7 @@ function mqTick(){
   }
 }
 function mqToWork(){
-  MQ.ph='work';MQ.last=null;MQ.conf=false;mqPaintRun();
+  MQ.ph='work';MQ.last=null;MQ.conf=false;MQ.pick=false;mqPaintRun();
   try{play(SND.seriesStart)}catch(e){}
   setTimeout(mqSayWork,500);
 }
@@ -3119,28 +3171,34 @@ function mqConfirm(){
   var q=MQ.cfg,lastS=MQ.s>=q.s-1,lastM=MQ.m>=q.m-1;
   if(lastS&&lastM){mqFinish(true);return}
   MQ.prev=MQ.ask;
-  if(lastS){MQ.m++;MQ.s=0}else MQ.s++;
+  if(lastS){MQ.m++;MQ.s=0;MQ.g[MQ.m]=MQ.g[MQ.m-1]||q.r}else MQ.s++;
   if(q.d>0){
     MQ.ph='rest';MQ.restEnd=Date.now()+q.d*1000;MQ.lastL=-1;
     mqPaintRun();mqV(['desc'],'Descansa');
-  }else mqToWork();
+  }else if(lastS){MQ.ph='pick';mqPaintRun()}else mqToWork();
 }
+$('mqPick').onclick=function(e){
+  var b=e.target.closest('button[data-g]');if(!b||!MQ.on)return;
+  MQ.g[MQ.m]=b.getAttribute('data-g');MQ.pick=false;
+  evLog('MÁQUINAS · máquina '+(MQ.m+1)+': '+MQ.g[MQ.m]);
+  if(MQ.ph==='pick')mqToWork();else mqPaintRun();
+};
 $('mqDone').onclick=function(){
-  if(!MQ.on||MQ.paused)return;
+  if(!MQ.on||MQ.paused||MQ.ph==='pick')return;
   if(MQ.ph==='work'){
     var q=MQ.cfg,lastAll=MQ.s>=q.s-1&&MQ.m>=q.m-1;
     if(lastAll||q.d<=0){MQ.ph='ask';MQ.ask=q.p;MQ.last=null;mqPaintRun();try{play(SND.restStart)}catch(e){}return}
     var a=MQ.reps[MQ.m]=MQ.reps[MQ.m]||[];a[MQ.s]=q.p;
     MQ.last={m:MQ.m,s:MQ.s};MQ.ask=q.p;MQ.prev=q.p;MQ.conf=false;
-    if(MQ.s>=q.s-1){MQ.m++;MQ.s=0}else MQ.s++;
+    if(MQ.s>=q.s-1){MQ.m++;MQ.s=0;MQ.g[MQ.m]=MQ.g[MQ.m-1]||q.r}else MQ.s++;
     MQ.ph='rest';MQ.restEnd=Date.now()+q.d*1000;MQ.lastL=-1;
     mqPaintRun();mqV(['desc'],'Descansa');
   }
   else if(MQ.ph==='ask')mqConfirm();
-  else if(MQ.ph==='rest'){if(MQ.last&&!MQ.conf){MQ.conf=true;mqPaintRun()}else mqToWork()}
+  else if(MQ.ph==='rest'){if(MQ.last&&!MQ.conf){MQ.conf=true;if(MQ.last.m!==MQ.m)MQ.pick=true;mqPaintRun()}else mqToWork()}
 };
 $('mqPause').onclick=function(){
-  if(!MQ.on||MQ.ph==='ask')return;
+  if(!MQ.on||MQ.ph==='ask'||MQ.ph==='pick')return;
   var now=Date.now();
   if(!MQ.paused){MQ.acc+=now-MQ.run0;MQ.run0=0;MQ.paused=true;if(MQ.ph==='rest')MQ.restLeft=Math.max(0,MQ.restEnd-now)}
   else{MQ.paused=false;MQ.run0=now;if(MQ.ph==='rest')MQ.restEnd=now+MQ.restLeft}
@@ -3148,7 +3206,7 @@ $('mqPause').onclick=function(){
 };
 $('mqNext').onclick=function(){
   if(!MQ.on||MQ.paused||MQ.ph!=='work'||MQ.m>=MQ.cfg.m-1)return;
-  MQ.m++;MQ.s=0;mqPaintRun();mqSayWork();
+  MQ.m++;MQ.s=0;MQ.g[MQ.m]=MQ.g[MQ.m-1]||MQ.cfg.r;MQ.ph='pick';mqPaintRun();
 };
 function mqRepAdj(d){
   MQ.ask=Math.max(0,Math.min(999,MQ.ask+d));
@@ -3157,11 +3215,13 @@ function mqRepAdj(d){
 }
 $('mqSerP').onclick=function(){
   if(!MQ.on)return;
+  if(MQ.ph==='pick')return;
   if(MQ.ph==='ask'||(MQ.ph==='rest'&&MQ.last)){mqRepAdj(1);return}
   if(MQ.cfg.s<20){MQ.cfg.s++;mqPaintRun()}
 };
 $('mqSerM').onclick=function(){
   if(!MQ.on)return;
+  if(MQ.ph==='pick')return;
   if(MQ.ph==='ask'||(MQ.ph==='rest'&&MQ.last)){mqRepAdj(-1);return}
   if(MQ.cfg.s>MQ.s+1){MQ.cfg.s--;mqPaintRun()}
 };
@@ -3197,7 +3257,8 @@ function mqFinish(done){
   var el=mqEl(),q=MQ.cfg,any=false,reps=[];
   clearInterval(mqTI);mqTI=0;wlOff();kaStop();
   for(var i=0;i<q.m;i++){var a=[],src=MQ.reps[i]||[];for(var j=0;j<q.s;j++){if(src[j]!=null){a.push(+src[j]||0);any=true}}reps.push(a)}
-  var e={id:Date.now(),ts:new Date(MQ.t0).toISOString(),dur:Math.round(el/1000),S:q.s,E:q.m,w:0,st:0,r:q.d,sr:0,done:!!done,mq:{n:q.r,m:q.m,s:q.s,p:q.p,reps:reps}};
+  var gs=[];for(var gi=0;gi<q.m;gi++)gs.push(MQ.g[gi]||q.r);
+  var e={id:Date.now(),ts:new Date(MQ.t0).toISOString(),dur:Math.round(el/1000),S:q.s,E:q.m,w:0,st:0,r:q.d,sr:0,done:!!done,mq:{n:gs[0]||q.r,m:q.m,s:q.s,p:q.p,reps:reps,g:gs}};
   var rt=MQ.rt&&RT.on;if(rt)e.rt=RT.id;
   MQ={on:false};$('mqScr').hidden=true;
   evLog('MÁQUINAS · termina: '+(done?'completa':'incompleta')+' · '+fmtDur(e.dur));
@@ -3778,7 +3839,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 <script>
 (function(){
-  var APP_VERSION='v123';
+  var APP_VERSION='v124';
   var sp=document.getElementById('splash');
   if(!sp)return;
   document.getElementById('spVer').textContent=APP_VERSION;
