@@ -957,7 +957,8 @@ body.rwopen{overflow:hidden}
 #kbScr,#afScr,#afSum{position:fixed;inset:0;z-index:125;display:flex;flex-direction:column;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg);color:var(--fg)}
 #kbScr[hidden],#afScr[hidden],#afSum[hidden],#afScr [hidden]{display:none!important}
 #kbT{background:#39ff14}#kbF,#afScr .mqgo{background:#ff7a00}#afSum .mqgo{background:var(--ec);color:#000}
-#kbScr .fcbig{display:grid;grid-template-columns:1.6em 4.9em;justify-content:center;align-content:center;align-items:center;column-gap:.25em;text-align:left;white-space:nowrap;font-size:clamp(32px,8.5vw,68px)}
+#kbScr .fcbig{display:grid;grid-template-columns:1.7em 4.9em;justify-content:center;align-content:center;align-items:center;column-gap:.3em;text-align:left;white-space:nowrap;font-size:clamp(38px,min(11vw,8vh),96px)}
+#kbScr .fcbig svg{width:1.7em;height:1.7em}
 #afPos,#afPhase{text-align:center}
 #afPhase{font:600 34px var(--font-display);text-transform:uppercase;margin-top:auto}
 #afBig{font:700 clamp(90px,32vw,230px)/1 var(--font-display);text-align:center;font-variant-numeric:tabular-nums;margin-bottom:auto}
@@ -4095,7 +4096,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 <script>
 (function(){
-  var APP_VERSION='v143';
+  var APP_VERSION='v144';
   var sp=document.getElementById('splash');
   if(!sp)return;
   document.getElementById('spVer').textContent=APP_VERSION;
