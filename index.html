@@ -961,6 +961,22 @@ body.rwopen{overflow:hidden}
 #kbUp.fl{background:#ff0a3c;color:#fff}
 #kbT,#kbF{justify-content:flex-start;padding-left:calc((100% - 5.35em)/2 - 2px)}
 #afSet{overflow-y:auto}#afSet>*{flex-shrink:0}#afSet .mqrow{min-height:56px}
+/* v152: celulares angostos o bajos */
+@media (max-width:380px) and (orientation:portrait){html.run:not(.rtm) #clock{font-size:12px;gap:2px}html.run:not(.rtm) #clock b{font-size:clamp(16px,5.4vw,20px);letter-spacing:-.01em}}
+@media (max-width:380px){#afSet .mqrow{padding:0 6px 0 10px;gap:6px}#afSet .mqrow>span{font-size:clamp(14px,4.3vw,18px);line-height:1.15;min-width:0}#afSet .mqst{gap:4px}#afSet .mqst button{width:38px;height:40px;font-size:24px}#afSet .mqst b{min-width:2.7em;font-size:clamp(18px,5.6vw,22px)}}
+@media (orientation:portrait) and (max-height:830px) and (min-height:701px){html.run .wrap{--bigfs:min(30vw,14.5vh);--lnfs:min(10vw,4.7vh);--totfs:min(9vw,4.3vh)}}
+@media (orientation:portrait) and (max-height:700px){
+  html.run .wrap{gap:8px;--bigfs:min(30vw,14vh);--lnfs:min(10vw,4.6vh);--totfs:min(9vw,4.2vh)}
+  html.run #disp{padding:8px 12px}
+  html.run #phase{font-size:max(18px,var(--phfs))}
+  html.run #big{font-size:max(54px,var(--bigfs))}
+  html.run .ln{font-size:max(22px,var(--lnfs))}
+  html.run #totMain,html.run #totSub{font-size:max(20px,var(--totfs))}
+  html.run .ctrls button{height:clamp(64px,11vh,170px)}
+  html.run #finWrap{min-height:max(76px,11vh)}
+  #finMain{font-size:clamp(28px,min(11vw,6.4vh),150px);line-height:.92}
+}
+@media (orientation:landscape) and (max-height:420px){html.run .wrap{--bigfs:min(22vw,23vh);--lnfs:min(7.5vw,6vh);--totfs:min(6.5vw,5.4vh)}html.run #disp{padding:6px 10px}html.run #big{font-size:max(48px,var(--bigfs))}html.run .ln{font-size:max(20px,var(--lnfs))}html.run #totMain,html.run #totSub{font-size:max(18px,var(--totfs))}}
 #afVoz{min-width:92px;height:clamp(44px,8vh,72px);padding:0 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font-size:22px;font-weight:700;cursor:pointer}#afVoz.on{background:#39ff14;border-color:#000;color:#000}
 #kbT{background:#39ff14}#kbF,#afScr .mqgo{background:#ff7a00}#afSum .mqgo{background:var(--ec);color:#000}
 #kbScr .fcbig svg{width:1.7em;height:1.7em}
@@ -1283,7 +1299,7 @@ html.run #openBack{display:none}
     <textarea id="evTxt" readonly rows="9" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;padding:8px"></textarea>
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 14px"><button type="button" id="evCopy" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Copiar</button><button type="button" id="evClr" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Borrar</button><small id="evMsg" class="xnote"></small></div>
   </details>
-  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 151</small>
+  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 152</small>
   </div></div>
 
   <div class="panel" id="histPanel" role="dialog" aria-label="Registro" hidden><div class="pin"><div class="phead"><h2>Registro</h2><div class="phb"><button type="button" class="hic" id="histClose" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button></div></div>
@@ -4125,7 +4141,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 <script>
 (function(){
-  var APP_VERSION='v151';
+  var APP_VERSION='v152';
   var sp=document.getElementById('splash');
   if(!sp)return;
   document.getElementById('spVer').textContent=APP_VERSION;
