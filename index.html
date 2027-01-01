@@ -959,7 +959,7 @@ body.rwopen{overflow:hidden}
 #kbUp{position:absolute;right:30px;top:calc(30px + env(safe-area-inset-top,0px));z-index:2;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.16);border:0;color:#000;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 #kbUp svg{width:30px;height:30px}
 #kbUp.fl{background:#ff0a3c;color:#fff}
-#kbT,#kbF{justify-content:flex-start;padding-left:calc((100% - 5.36em)/2)}
+#kbT,#kbF{justify-content:flex-start;padding-left:calc((100% - 5.35em)/2 - 2px)}
 #afSet{overflow-y:auto}#afSet>*{flex-shrink:0}#afSet .mqrow{min-height:56px}
 #afVoz{min-width:92px;height:clamp(44px,8vh,72px);padding:0 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font-size:22px;font-weight:700;cursor:pointer}#afVoz.on{background:#39ff14;border-color:#000;color:#000}
 #kbT{background:#39ff14}#kbF,#afScr .mqgo{background:#ff7a00}#afSum .mqgo{background:var(--ec);color:#000}
@@ -1283,7 +1283,7 @@ html.run #openBack{display:none}
     <textarea id="evTxt" readonly rows="9" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;padding:8px"></textarea>
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 14px"><button type="button" id="evCopy" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Copiar</button><button type="button" id="evClr" style="height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:16px">Borrar</button><small id="evMsg" class="xnote"></small></div>
   </details>
-  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 149</small>
+  <small class="xnote" id="cfgVer" style="display:block;text-align:center;margin:10px 0 4px">Versión 150</small>
   </div></div>
 
   <div class="panel" id="histPanel" role="dialog" aria-label="Registro" hidden><div class="pin"><div class="phead"><h2>Registro</h2><div class="phb"><button type="button" class="hic" id="histClose" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button></div></div>
@@ -2439,7 +2439,7 @@ function setSelMode(on){
   $('selBar').hidden=!selMode;
   renderHist();
 }
-var openM={},openY={},fltY={},fltM={};
+var openM={},openY={},fltY={},fltM={},histK;
 var FARM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1"/><path d="M15 14a5 5 0 0 0-7.584 2"/><path d="M9.964 6.825C8.019 7.977 9.5 13 8 15"/></svg>',FRUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="1"/><path d="M4 17l5 1l.75-1.5"/><path d="M15 21v-4l-4-3l1-6"/><path d="M7 12V9l5-1l3 3l3 1"/></svg>';
 function fltBtns(kind,key,cur){
   return '<span class="hflt">'
@@ -2465,6 +2465,7 @@ function repRender(){
 }
 function renderHist(){
   try{repRender()}catch(e){}
+  var nowHK=new Date().getFullYear()+'-'+new Date().getMonth();if(histK&&histK!==nowHK){openY={};openM={}}histK=nowHK;
   var list=$('hlist'),h='';
   var ids={};hist.forEach(function(e){ids[e.id]=1});for(var k in sel)if(!ids[k])delete sel[k];
   if(selMode&&!hist.length){selMode=false;sel={};$('selBar').hidden=true}
@@ -4122,7 +4123,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 <script>
 (function(){
-  var APP_VERSION='v149';
+  var APP_VERSION='v150';
   var sp=document.getElementById('splash');
   if(!sp)return;
   document.getElementById('spVer').textContent=APP_VERSION;
